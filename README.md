@@ -17,6 +17,7 @@ the Fintech theme. It is open source (MIT); a fuller version is planned for Tess
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Overview                | Month-to-date money in, out and net with change (`Stat`), account cards with goal and credit bars (`Progress`), spending by category, recent activity in a keyboard grid |
 | Transactions            | Search, account and multi-select category filters, sortable columns, pagination, live result count                                                                       |
+| Transaction details     | Breadcrumbs above the heading, the transaction's details, other transactions with the same party; opened from any description link                                       |
 | Transfer                | A validated form with an error summary, a confirmation dialog, a loading button and a toast                                                                              |
 | Settings                | Theme, light/dark/system mode and right-to-left layout for the whole app, kept in the browser; alert switches in tabs                                                    |
 | Help                    | Frequently asked questions in an accordion (one open at a time, arrow keys between headers)                                                                              |

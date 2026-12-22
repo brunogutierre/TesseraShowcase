@@ -103,6 +103,9 @@ export function nextPayday(today: string = TODAY): string {
 /** Newest first. */
 export const TRANSACTIONS: readonly Transaction[] = generate();
 
+export const transactionById = (id: string) =>
+  TRANSACTIONS.find((transaction) => transaction.id === id);
+
 export const CATEGORIES: readonly Category[] = [
   'Income',
   'Groceries',
