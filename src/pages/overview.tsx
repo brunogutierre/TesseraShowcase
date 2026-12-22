@@ -1,7 +1,8 @@
-import { ButtonLink, Card } from '@brunogutierre/tessera-react';
+import { ButtonLink, Card, Progress, Stat } from '@brunogutierre/tessera-react';
 import { TransactionTable } from '../components/transaction-table';
 import { ACCOUNTS, CUSTOMER, maskedNumber, type Account } from '../data/accounts';
-import { formatDay, formatMoney } from '../data/money';
+import { formatDay, formatMoney, formatSigned } from '../data/money';
+import { change, monthToDate } from '../data/summary';
 import { CATEGORIES, TODAY, TRANSACTIONS, nextPayday } from '../data/transactions';
 import { href } from '../router';
 import './overview.css';
@@ -21,6 +22,9 @@ const spending = CATEGORIES.filter((category) => category !== 'Income' && catego
   .sort((a, b) => b.total - a.total);
 const largest = spending[0]?.total ?? 1;
 
+const flow = monthToDate(TRANSACTIONS);
+const COMPARED = 'vs the same days last month';
+
 const monthName = new Intl.DateTimeFormat('en-CA', { month: 'long' }).format(
   new Date(`${TODAY}T12:00:00`),
 );
@@ -31,6 +35,35 @@ export function Overview() {
       <p className="overview__greeting">
         Welcome back, {CUSTOMER.name.split(' ')[0]}. Here is where your money stands today.
       </p>
+
+      <section aria-labelledby="month-heading">
+        <h2 id="month-heading" className="section-title">
+          {monthName} so far
+        </h2>
+        <Card>
+          <div className="month">
+            <Stat
+              label="Money in"
+              value={formatMoney(flow.current.in)}
+              delta={change(flow.current.in, flow.previous.in)}
+              deltaLabel={COMPARED}
+            />
+            <Stat
+              label="Money out"
+              value={formatMoney(flow.current.out)}
+              delta={change(flow.current.out, flow.previous.out)}
+              deltaLabel={COMPARED}
+              positive="down"
+            />
+            <Stat
+              label="Net"
+              value={formatSigned(flow.current.net)}
+              delta={change(flow.current.net, flow.previous.net)}
+              deltaLabel={COMPARED}
+            />
+          </div>
+        </Card>
+      </section>
 
       <section aria-labelledby="accounts-heading">
         <h2 id="accounts-heading" className="section-title">
@@ -101,6 +134,16 @@ function AccountCard({ account }: { account: Account }) {
         <span className="account__balance-value">{formatMoney(Math.abs(account.balance))}</span>
       </p>
       {account.target !== undefined && (
+        <Progress
+          className="account__progress"
+          size="sm"
+          value={owed ? -account.balance : account.balance}
+          max={account.target}
+          label={owed ? 'Credit used' : (account.targetLabel ?? 'Goal')}
+          tone={owed ? creditTone(-account.balance / account.target) : 'success'}
+        />
+      )}
+      {account.target !== undefined && (
         <p className="account__target">
           {owed
             ? `${formatMoney(account.target + account.balance)} of ${formatMoney(account.target)} credit available`
@@ -117,4 +160,9 @@ function AccountCard({ account }: { account: Account }) {
       )}
     </Card>
   );
+}
+
+/** Credit use above 30% starts to weigh on a credit score; above 70% it is a warning sign. */
+function creditTone(used: number) {
+  return used > 0.7 ? 'danger' : used > 0.3 ? 'warning' : 'primary';
 }
