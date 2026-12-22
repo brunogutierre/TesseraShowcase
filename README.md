@@ -5,7 +5,7 @@ design system packages, exactly as a customer would use them.
 
 **Live site:** https://brunogutierre.github.io/TesseraShowcase/
 
-![Northvale Bank overview: three account cards, spending by category and recent activity](docs/overview.png)
+![Northvale Bank overview: this month's money in and out, three account cards with progress bars, spending by category and recent activity](docs/overview.png)
 
 ## Northvale Bank
 
@@ -13,15 +13,15 @@ A demo digital bank for a fictional company, built with
 [`@brunogutierre/tessera-react`](https://www.npmjs.com/package/@brunogutierre/tessera-react) in
 the Fintech theme. It is open source (MIT); a fuller version is planned for Tessera Pro.
 
-| Page                    | What it shows                                                                                                                      |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Overview                | Account cards, spending by category as an accessible bar list, recent activity in a keyboard grid                                  |
-| Transactions            | Search, account and multi-select category filters, sortable columns, pagination, live result count                                 |
-| Transaction details     | Breadcrumbs above the heading, the transaction's details, other transactions with the same party; opened from any description link |
-| Transfer                | A validated form with an error summary, a confirmation dialog, a loading button and a toast                                        |
-| Settings                | Theme, light/dark/system mode and right-to-left layout for the whole app, kept in the browser; alert switches in tabs              |
-| Help                    | Frequently asked questions in an accordion (one open at a time, arrow keys between headers)                                        |
-| Accessibility statement | WCAG 2.2 AA target, what to expect, how it is tested, known limitations, how to report a problem; linked from the footer           |
+| Page                    | What it shows                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Overview                | Month-to-date money in, out and net with change (`Stat`), account cards with goal and credit bars (`Progress`), spending by category, recent activity in a keyboard grid |
+| Transactions            | Search, account and multi-select category filters, sortable columns, pagination, live result count                                                                       |
+| Transaction details     | Breadcrumbs above the heading, the transaction's details, other transactions with the same party; opened from any description link                                       |
+| Transfer                | A validated form with an error summary, a confirmation dialog, a loading button and a toast                                                                              |
+| Settings                | Theme, light/dark/system mode and right-to-left layout for the whole app, kept in the browser; alert switches in tabs                                                    |
+| Help                    | Frequently asked questions in an accordion (one open at a time, arrow keys between headers)                                                                              |
+| Accessibility statement | WCAG 2.2 AA target, what to expect, how it is tested, known limitations, how to report a problem; linked from the footer                                                 |
 
 | Transactions, dark mode                                                                                 | Settings in the Care theme, right to left                                                         |
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
