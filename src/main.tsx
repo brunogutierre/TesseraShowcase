@@ -7,14 +7,14 @@ import './styles.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { TesseraProvider, ToastStack } from '@brunogutierre/tessera-react';
 import { App } from './app';
+import { applyPreferences, loadPreferences } from './preferences';
+
+// Before the first render, so a saved dark mode never flashes light.
+applyPreferences(loadPreferences());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <TesseraProvider>
-      <App />
-      <ToastStack />
-    </TesseraProvider>
+    <App />
   </StrictMode>,
 );

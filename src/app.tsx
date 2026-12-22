@@ -1,9 +1,17 @@
-import { Card } from '@brunogutierre/tessera-react';
-import type { ReactNode } from 'react';
+import { TesseraProvider, ToastStack } from '@brunogutierre/tessera-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { usePath } from './router';
 import { Overview } from './pages/overview';
 import { Transactions } from './pages/transactions';
+import { Settings } from './pages/settings';
 import { Transfer } from './pages/transfer';
+import {
+  applyPreferences,
+  loadPreferences,
+  localeFor,
+  savePreferences,
+  type Preferences,
+} from './preferences';
 import { AppShell } from './shell/app-shell';
 
 interface Page {
@@ -11,7 +19,11 @@ interface Page {
   content: ReactNode;
 }
 
-function page(path: string): Page {
+function page(
+  path: string,
+  preferences: Preferences,
+  setPreferences: (next: Preferences) => void,
+): Page {
   switch (path) {
     case '/':
       return { title: 'Overview', content: <Overview /> };
@@ -20,7 +32,10 @@ function page(path: string): Page {
     case '/transfer':
       return { title: 'Transfer money', content: <Transfer /> };
     case '/settings':
-      return { title: 'Settings', content: <Placeholder /> };
+      return {
+        title: 'Settings',
+        content: <Settings preferences={preferences} onChange={setPreferences} />,
+      };
     default:
       return {
         title: 'Page not found',
@@ -33,21 +48,22 @@ function page(path: string): Page {
   }
 }
 
-function Placeholder() {
-  return (
-    <Card>
-      <p>This page is on its way.</p>
-    </Card>
-  );
-}
-
 /** Northvale Bank: a demo digital bank built only from the published Tessera packages. */
 export function App() {
   const path = usePath();
-  const { title, content } = page(path);
+  const [preferences, setPreferences] = useState(loadPreferences);
+  useEffect(() => {
+    applyPreferences(preferences);
+    savePreferences(preferences);
+  }, [preferences]);
+
+  const { title, content } = page(path, preferences, setPreferences);
   return (
-    <AppShell path={path} title={title}>
-      {content}
-    </AppShell>
+    <TesseraProvider locale={localeFor(preferences)}>
+      <AppShell path={path} title={title}>
+        {content}
+      </AppShell>
+      <ToastStack />
+    </TesseraProvider>
   );
 }
