@@ -1,8 +1,8 @@
 import { ButtonLink, Card } from '@brunogutierre/tessera-react';
 import { TransactionTable } from '../components/transaction-table';
 import { ACCOUNTS, CUSTOMER, maskedNumber, type Account } from '../data/accounts';
-import { formatMoney } from '../data/money';
-import { CATEGORIES, TODAY, TRANSACTIONS } from '../data/transactions';
+import { formatDay, formatMoney } from '../data/money';
+import { CATEGORIES, TODAY, TRANSACTIONS, nextPayday } from '../data/transactions';
 import { href } from '../router';
 import './overview.css';
 
@@ -106,6 +106,9 @@ function AccountCard({ account }: { account: Account }) {
             ? `${formatMoney(account.target + account.balance)} of ${formatMoney(account.target)} credit available`
             : `${Math.round((account.balance / account.target) * 100)}% of the ${formatMoney(account.target)} ${account.targetLabel?.toLowerCase() ?? 'goal'}`}
         </p>
+      )}
+      {account.kind === 'chequing' && (
+        <p className="account__target">Next payroll deposit on {formatDay(nextPayday())}</p>
       )}
       {account.kind === 'chequing' && (
         <ButtonLink href={href('/transfer')} variant="secondary" size="sm">
