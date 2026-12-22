@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@brunogutierre/tessera-react": "^0.2.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.2.0",
