@@ -1,6 +1,8 @@
 import { TesseraProvider, ToastStack } from '@brunogutierre/tessera-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { usePath } from './router';
+import { Accessibility } from './pages/accessibility';
+import { Help } from './pages/help';
 import { Overview } from './pages/overview';
 import { Transactions } from './pages/transactions';
 import { Settings } from './pages/settings';
@@ -36,6 +38,10 @@ function page(
         title: 'Settings',
         content: <Settings preferences={preferences} onChange={setPreferences} />,
       };
+    case '/help':
+      return { title: 'Help', content: <Help /> };
+    case '/accessibility':
+      return { title: 'Accessibility statement', content: <Accessibility /> };
     default:
       return {
         title: 'Page not found',

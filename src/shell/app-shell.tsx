@@ -82,6 +82,9 @@ export function AppShell({ path, title, children }: AppShellProps) {
           <a href="https://github.com/brunogutierre/Tessera">Tessera</a> React components;{' '}
           <a href="https://github.com/brunogutierre/TesseraShowcase">source on GitHub</a>.
         </p>
+        <p>
+          <a href={href('/accessibility')}>Accessibility statement</a>
+        </p>
       </footer>
     </div>
   );

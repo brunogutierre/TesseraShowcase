@@ -5,6 +5,8 @@ const ROUTES = [
   { hash: '#/transactions', heading: 'Transactions' },
   { hash: '#/transfer', heading: 'Transfer money' },
   { hash: '#/settings', heading: 'Settings' },
+  { hash: '#/help', heading: 'Help' },
+  { hash: '#/accessibility', heading: 'Accessibility statement' },
   { hash: '#/nowhere', heading: 'Page not found' },
 ];
 
@@ -42,4 +44,20 @@ test('axe, the transfer form with errors and the confirmation dialog', async ({ 
   await page.getByRole('button', { name: 'Review transfer' }).click();
   await expect(page.getByRole('dialog', { name: 'Confirm the transfer' })).toBeVisible();
   await expectNoAxeViolations(page);
+});
+
+// WCAG 1.4.10 Reflow: 320 CSS pixels is a 1280-pixel-wide screen at 400% zoom.
+test.describe('reflow at 320 pixels', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  for (const route of ROUTES) {
+    test(route.heading, async ({ page }) => {
+      await page.goto(route.hash);
+      await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, 'sideways scrolling in pixels').toBeLessThanOrEqual(0);
+    });
+  }
 });
