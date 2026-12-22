@@ -31,6 +31,7 @@ npm install
 npm run dev        # http://localhost:5173/TesseraShowcase/
 npm run build      # type-check and build into dist/
 npm run lint
+npm run test:e2e   # Playwright and axe (WCAG 2.2 AA) against the production build
 ```
 
 ## License
