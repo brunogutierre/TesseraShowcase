@@ -92,6 +92,14 @@ function entry(
   return { id: '', date, description, category, accountId, amount, status: 'posted' };
 }
 
+/** Payroll lands on the 1st and the 15th: the next one after `today`. */
+export function nextPayday(today: string = TODAY): string {
+  const [year, month, day] = today.split('-').map(Number) as [number, number, number];
+  if (day < 15) return `${String(year)}-${String(month).padStart(2, '0')}-15`;
+  const next = new Date(Date.UTC(year, month, 1));
+  return next.toISOString().slice(0, 10);
+}
+
 /** Newest first. */
 export const TRANSACTIONS: readonly Transaction[] = generate();
 

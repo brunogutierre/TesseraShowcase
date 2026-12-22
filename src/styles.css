@@ -188,3 +188,14 @@ a {
   color: var(--tes-color-success-text);
   font-weight: var(--tes-weight-medium);
 }
+
+/*
+ * The demo's text is English even in the right-to-left layout. Each block takes its own direction
+ * from its first strong character, so a sentence keeps its full stop at the end instead of the
+ * bidi algorithm moving it to the left edge; `match-parent` keeps the layout's alignment.
+ * Zero specificity, so a component's own alignment still wins.
+ */
+:where([dir='rtl']) :where(p, li, dt, dd) {
+  unicode-bidi: plaintext;
+  text-align: match-parent;
+}
