@@ -140,6 +140,32 @@ a {
   margin: 0;
 }
 
+.shell__footer p + p {
+  margin-block-start: var(--tes-space-2);
+}
+
+/* Long-form pages: help and the accessibility statement. */
+.prose {
+  display: grid;
+  gap: var(--tes-space-4);
+  max-inline-size: 44rem;
+}
+
+.prose h2 {
+  margin: var(--tes-space-4) 0 0;
+  font-size: var(--tes-text-lg);
+}
+
+.prose p,
+.prose ul {
+  margin: 0;
+  line-height: var(--tes-leading-normal, 1.5);
+}
+
+.prose li + li {
+  margin-block-start: var(--tes-space-1);
+}
+
 :focus-visible {
   outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
   outline-offset: var(--tes-focus-ring-offset);

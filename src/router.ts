@@ -6,9 +6,11 @@ export const ROUTES = [
   { path: '/transactions', label: 'Transactions' },
   { path: '/transfer', label: 'Transfer' },
   { path: '/settings', label: 'Settings' },
+  { path: '/help', label: 'Help' },
 ] as const;
 
-export type RoutePath = (typeof ROUTES)[number]['path'];
+/** Pages reached from the footer rather than the main navigation. */
+export type RoutePath = (typeof ROUTES)[number]['path'] | '/accessibility';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
