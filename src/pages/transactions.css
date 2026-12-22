@@ -1,0 +1,21 @@
+.transactions {
+  display: grid;
+  gap: var(--tes-space-4);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--tes-space-3) var(--tes-space-4);
+  align-items: end;
+}
+
+.filters > .tes-button {
+  justify-self: start;
+}
+
+.transactions__summary {
+  margin: 0;
+  color: var(--tes-color-text-muted);
+  font-variant-numeric: var(--tes-numeric);
+}
