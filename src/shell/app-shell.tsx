@@ -7,11 +7,13 @@ interface AppShellProps {
   path: string;
   /** Page title: the `<h1>` and the document title. */
   title: string;
+  /** Shown above the heading, such as breadcrumbs. */
+  before?: ReactNode;
   children: ReactNode;
 }
 
 /** Header, navigation and footer around every page. */
-export function AppShell({ path, title, children }: AppShellProps) {
+export function AppShell({ path, title, before, children }: AppShellProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -42,7 +44,7 @@ export function AppShell({ path, title, children }: AppShellProps) {
           <ul>
             {ROUTES.map((route) => (
               <li key={route.path}>
-                <a href={href(route.path)} aria-current={route.path === path ? 'page' : undefined}>
+                <a href={href(route.path)} aria-current={current(route.path, path)}>
                   {route.label}
                 </a>
               </li>
@@ -70,6 +72,7 @@ export function AppShell({ path, title, children }: AppShellProps) {
       <p className="shell__notice">Demo bank with sample data. No real accounts, no real money.</p>
 
       <main id="main" className="page" tabIndex={-1}>
+        {before}
         <h1 ref={heading} tabIndex={-1}>
           {title}
         </h1>
@@ -94,4 +97,10 @@ export function AppShell({ path, title, children }: AppShellProps) {
 function skipToMain(event: MouseEvent) {
   event.preventDefault();
   document.getElementById('main')?.focus();
+}
+
+/** `page` on the current page's link; `true` on its section's link, such as Transactions for one transaction. */
+function current(routePath: string, path: string) {
+  if (routePath === path) return 'page';
+  return routePath !== '/' && path.startsWith(`${routePath}/`) ? 'true' : undefined;
 }

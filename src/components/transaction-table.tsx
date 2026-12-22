@@ -2,6 +2,7 @@ import { Badge, Table, type TableColumn, type TableSort } from '@brunogutierre/t
 import { accountById } from '../data/accounts';
 import { formatDay, formatSigned } from '../data/money';
 import type { Transaction } from '../data/transactions';
+import { href } from '../router';
 
 const COLUMNS: readonly TableColumn<Transaction>[] = [
   { key: 'date', label: 'Date', sortable: true, render: (row) => formatDay(row.date) },
@@ -12,7 +13,9 @@ const COLUMNS: readonly TableColumn<Transaction>[] = [
     sortable: true,
     render: (row) => (
       <span className="tx-description">
-        {row.description}
+        <a className="tx-link" href={href(`/transactions/${row.id}`)}>
+          {row.description}
+        </a>
         {row.status === 'pending' && <Badge tone="warning">Pending</Badge>}
       </span>
     ),

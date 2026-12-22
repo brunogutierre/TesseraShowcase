@@ -1,8 +1,10 @@
 import { TesseraProvider, ToastStack } from '@brunogutierre/tessera-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { transactionById } from './data/transactions';
 import { usePath } from './router';
 import { Accessibility } from './pages/accessibility';
 import { Help } from './pages/help';
+import { TransactionDetails, TransactionTrail } from './pages/transaction-details';
 import { Overview } from './pages/overview';
 import { Transactions } from './pages/transactions';
 import { Settings } from './pages/settings';
@@ -18,6 +20,7 @@ import { AppShell } from './shell/app-shell';
 
 interface Page {
   title: string;
+  before?: ReactNode;
   content: ReactNode;
 }
 
@@ -26,6 +29,26 @@ function page(
   preferences: Preferences,
   setPreferences: (next: Preferences) => void,
 ): Page {
+  const transaction = /^\/transactions\/([\w-]+)$/.exec(path);
+  if (transaction) {
+    const found = transactionById(transaction[1] ?? '');
+    return found
+      ? {
+          title: found.description,
+          before: <TransactionTrail transaction={found} />,
+          content: <TransactionDetails transaction={found} />,
+        }
+      : {
+          title: 'Transaction not found',
+          content: (
+            <p>
+              There is no transaction at this address.{' '}
+              <a href="#/transactions">Go to all transactions</a>.
+            </p>
+          ),
+        };
+  }
+
   switch (path) {
     case '/':
       return { title: 'Overview', content: <Overview /> };
@@ -63,10 +86,10 @@ export function App() {
     savePreferences(preferences);
   }, [preferences]);
 
-  const { title, content } = page(path, preferences, setPreferences);
+  const { title, before, content } = page(path, preferences, setPreferences);
   return (
     <TesseraProvider locale={localeFor(preferences)}>
-      <AppShell path={path} title={title}>
+      <AppShell path={path} title={title} before={before}>
         {content}
       </AppShell>
       <ToastStack />

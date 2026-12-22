@@ -1,0 +1,45 @@
+.trail {
+  margin-block-end: var(--tes-space-3);
+}
+
+.details {
+  display: grid;
+  gap: var(--tes-space-6);
+  max-inline-size: 48rem;
+}
+
+/* Grid items default to their content's width; let the table scroll inside its own box instead. */
+.details > * {
+  min-inline-size: 0;
+}
+
+.details__amount {
+  margin: 0 0 var(--tes-space-4);
+  font-size: var(--tes-text-3xl);
+  font-weight: var(--tes-weight-semibold);
+  font-variant-numeric: var(--tes-numeric);
+}
+
+.details__list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--tes-space-2) var(--tes-space-6);
+  margin: 0;
+}
+
+.details__list dt {
+  color: var(--tes-color-text-muted);
+}
+
+.details__list dd {
+  margin: 0;
+}
+
+.details__reference {
+  font-variant-numeric: var(--tes-numeric);
+  letter-spacing: 0.02em;
+}
+
+.details__actions {
+  margin-block-start: var(--tes-space-5);
+}

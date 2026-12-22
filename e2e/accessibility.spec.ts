@@ -7,6 +7,7 @@ const ROUTES = [
   { hash: '#/settings', heading: 'Settings' },
   { hash: '#/help', heading: 'Help' },
   { hash: '#/accessibility', heading: 'Accessibility statement' },
+  { hash: '#/transactions/t0001', heading: 'Simons' },
   { hash: '#/nowhere', heading: 'Page not found' },
 ];
 

@@ -89,7 +89,7 @@ a {
   color: var(--tes-color-text);
 }
 
-.shell__nav a[aria-current='page'] {
+.shell__nav a[aria-current] {
   background: var(--tes-color-primary-subtle);
   color: var(--tes-color-on-primary-subtle);
 }
@@ -196,6 +196,19 @@ a {
 .table-scroll {
   overflow-x: auto;
   min-inline-size: 0;
+}
+
+/*
+ * A link that is a whole cell, not a word inside a sentence: its color marks it, and the
+ * underline returns on hover (WCAG 1.4.1 asks for more than color only for links within text).
+ */
+.tx-link {
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.tx-link:hover {
+  text-decoration: underline;
 }
 
 .tx-description {
