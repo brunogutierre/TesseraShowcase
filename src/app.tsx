@@ -1,6 +1,7 @@
 import { Card } from '@brunogutierre/tessera-react';
 import type { ReactNode } from 'react';
 import { usePath } from './router';
+import { Overview } from './pages/overview';
 import { AppShell } from './shell/app-shell';
 
 interface Page {
@@ -11,7 +12,7 @@ interface Page {
 function page(path: string): Page {
   switch (path) {
     case '/':
-      return { title: 'Overview', content: <Placeholder /> };
+      return { title: 'Overview', content: <Overview /> };
     case '/transactions':
       return { title: 'Transactions', content: <Placeholder /> };
     case '/transfer':

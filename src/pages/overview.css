@@ -1,0 +1,124 @@
+.overview {
+  display: grid;
+  gap: var(--tes-space-6);
+}
+
+.overview__greeting {
+  margin: calc(-1 * var(--tes-space-3)) 0 0;
+  color: var(--tes-color-text-muted);
+}
+
+.accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--tes-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accounts > li,
+.account {
+  block-size: 100%;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--tes-space-1);
+}
+
+.account__name {
+  margin: 0;
+  font-size: var(--tes-text-md);
+  font-weight: var(--tes-weight-semibold);
+}
+
+.account__number {
+  margin: 0;
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+  font-variant-numeric: var(--tes-numeric);
+}
+
+.account__balance {
+  display: grid;
+  margin: var(--tes-space-3) 0 0;
+}
+
+.account__balance-label {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.account__balance-value {
+  font-size: var(--tes-text-3xl);
+  font-weight: var(--tes-weight-semibold);
+  font-variant-numeric: var(--tes-numeric);
+  letter-spacing: -0.02em;
+  line-height: var(--tes-leading-tight);
+}
+
+.account__target {
+  margin: 0 0 var(--tes-space-3);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.account .tes-button {
+  margin-block-start: auto;
+}
+
+.overview__columns {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  gap: var(--tes-space-5);
+  align-items: start;
+}
+
+@media (width < 56rem) {
+  .overview__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.recent {
+  display: grid;
+  gap: var(--tes-space-3);
+  min-inline-size: 0;
+}
+
+/* Spending by category: a bar list, readable as text without the bars. */
+.spending {
+  display: grid;
+  gap: var(--tes-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spending li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--tes-space-1) var(--tes-space-3);
+}
+
+.spending__amount {
+  font-variant-numeric: var(--tes-numeric);
+  font-weight: var(--tes-weight-medium);
+}
+
+.spending__bar {
+  grid-column: 1 / -1;
+  block-size: 0.5rem;
+  border-radius: var(--tes-radius-full);
+  background: var(--tes-color-surface-sunken);
+}
+
+.spending__bar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--tes-color-dataviz-1);
+}
