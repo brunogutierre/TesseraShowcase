@@ -22,8 +22,10 @@
   block-size: 100%;
 }
 
-.account {
+/* The card's body part holds the content, so the column layout goes there. */
+.account > [data-tes-part='body'] {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--tes-space-1);
@@ -58,6 +60,17 @@
   font-variant-numeric: var(--tes-numeric);
   letter-spacing: -0.02em;
   line-height: var(--tes-leading-tight);
+}
+
+.month {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--tes-space-5);
+}
+
+.account__progress {
+  align-self: stretch;
+  margin-block-start: var(--tes-space-2);
 }
 
 .account__target {
