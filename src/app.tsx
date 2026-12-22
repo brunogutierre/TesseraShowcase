@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { usePath } from './router';
 import { Overview } from './pages/overview';
 import { Transactions } from './pages/transactions';
+import { Transfer } from './pages/transfer';
 import { AppShell } from './shell/app-shell';
 
 interface Page {
@@ -17,7 +18,7 @@ function page(path: string): Page {
     case '/transactions':
       return { title: 'Transactions', content: <Transactions /> };
     case '/transfer':
-      return { title: 'Transfer money', content: <Placeholder /> };
+      return { title: 'Transfer money', content: <Transfer /> };
     case '/settings':
       return { title: 'Settings', content: <Placeholder /> };
     default:

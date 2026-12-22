@@ -1,0 +1,39 @@
+.transfer {
+  max-inline-size: 36rem;
+}
+
+.transfer__form {
+  display: grid;
+  gap: var(--tes-space-5);
+}
+
+.transfer__summary:focus {
+  outline: none;
+}
+
+.transfer__summary ul {
+  margin: var(--tes-space-1) 0 0;
+  padding-inline-start: var(--tes-space-5);
+}
+
+.transfer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--tes-space-5);
+}
+
+.transfer__review {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--tes-space-2) var(--tes-space-5);
+  margin: 0;
+}
+
+.transfer__review dt {
+  color: var(--tes-color-text-muted);
+}
+
+.transfer__review dd {
+  margin: 0;
+  font-weight: var(--tes-weight-medium);
+}
