@@ -1,0 +1,12 @@
+/node_modules
+/dist
+/test-results
+/playwright-report
+*.log
+.DS_Store
+
+# Local only: Claude Code configuration and the personal manual
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+manual/
