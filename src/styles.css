@@ -144,3 +144,47 @@ a {
   outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
   outline-offset: var(--tes-focus-ring-offset);
 }
+
+/* Shared page pieces. */
+.section-title {
+  margin: 0 0 var(--tes-space-3);
+  font-size: var(--tes-text-lg);
+  font-weight: var(--tes-weight-semibold);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tes-space-3);
+}
+
+.section-header .section-title {
+  margin: 0;
+}
+
+.tes-card__header .section-title {
+  margin: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  min-inline-size: 0;
+}
+
+.tx-description {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-2);
+}
+
+.amount {
+  font-variant-numeric: var(--tes-numeric);
+  white-space: nowrap;
+}
+
+.amount[data-direction='in'] {
+  color: var(--tes-color-success-text);
+  font-weight: var(--tes-weight-medium);
+}
