@@ -1,28 +1,76 @@
 # Tessera Showcase
 
 Live demo products built with the published [Tessera](https://github.com/brunogutierre/Tessera)
-packages, exactly as a customer would use them.
+design system packages, exactly as a customer would use them.
 
 **Live site:** https://brunogutierre.github.io/TesseraShowcase/
+
+![Northvale Bank overview: three account cards, spending by category and recent activity](docs/overview.png)
 
 ## Northvale Bank
 
 A demo digital bank for a fictional company, built with
-[`@brunogutierre/tessera-react`](https://www.npmjs.com/package/@brunogutierre/tessera-react) and the
-Fintech theme. It is open source (MIT); a fuller version is planned for Tessera Pro.
+[`@brunogutierre/tessera-react`](https://www.npmjs.com/package/@brunogutierre/tessera-react) in
+the Fintech theme. It is open source (MIT); a fuller version is planned for Tessera Pro.
+
+| Page         | What it shows                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Overview     | Account cards, spending by category as an accessible bar list, recent activity in a keyboard grid                     |
+| Transactions | Search, account and multi-select category filters, sortable columns, pagination, live result count                    |
+| Transfer     | A validated form with an error summary, a confirmation dialog, a loading button and a toast                           |
+| Settings     | Theme, light/dark/system mode and right-to-left layout for the whole app, kept in the browser; alert switches in tabs |
+
+| Transactions, dark mode                                                                                 | Settings in the Care theme, right to left                                                         |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Transactions page in dark mode with filters, the table and the paginator](docs/transactions-dark.png) | ![Settings page in the Care theme, dark mode, mirrored right to left](docs/settings-care-rtl.png) |
+
+<img src="docs/overview-phone.png" alt="The overview on a phone: account cards stacked in one column" width="260">
 
 ## Stack
 
 - React 19, TypeScript (strict) and Vite
 - `@brunogutierre/tessera-react`, `tessera-styles` and `tessera-tokens` from npm, never from the
   Tessera source tree
+- Playwright and axe-core for end-to-end and accessibility tests
 - GitHub Pages, deployed by GitHub Actions on every push to `main`
+
+## Architecture
+
+```
+src/
+  main.tsx              Tessera CSS in layer order, saved preferences applied before render
+  app.tsx               page lookup by route, TesseraProvider (locale follows the direction)
+  router.ts             hash routing in ~20 lines (useSyncExternalStore on hashchange)
+  preferences.ts        theme, mode and direction: localStorage + attributes on <html>
+  shell/app-shell.tsx   skip link, header and navigation, customer menu, focus on navigation
+  components/           the transactions grid shared by two pages
+  pages/                overview, transactions, transfer, settings (each with its own CSS)
+  data/                 typed sample data: accounts, payees, 90 days of transactions, money
+e2e/                    Playwright specs: flows, navigation, axe in light, dark and RTL
+```
 
 ## Decisions
 
 - **Published packages only.** The demo installs Tessera from npm, so it shows what a real
   consumer gets, and a broken release shows up here first.
-- **No backend.** Accounts and transactions are typed, fixed sample data in the app.
+- **Hash routing without a router library.** GitHub Pages serves static files only: hash URLs
+  never 404 on a deep link and need no `404.html` redirect. Four pages do not justify a routing
+  dependency.
+- **A route change behaves like a page load** for assistive technology: the document title
+  changes and focus moves to the new page's heading.
+- **No backend.** Accounts and transactions are typed, deterministic sample data (a seeded
+  generator and a fixed "today"), so every visit and every screenshot shows the same history.
+- **Integer cents.** Amounts are stored in cents and formatted with `Intl.NumberFormat`, so sums
+  never pick up floating-point noise.
+- **Validate on submit, with an error summary.** The transfer form lists every problem in a
+  focused summary whose links lead to the fields; each message says how to fix the problem.
+- **Themes are attributes.** Tessera themes and modes are `data-tes-theme` and `data-tes-mode` on
+  `<html>`, so one state change restyles the app. The right-to-left switch also sets the React
+  Aria locale, so arrow keys in tabs, menus and the grid follow the mirrored layout.
+- **No chart library.** Spending by category is a list with text values and decorative bars, so
+  it reads the same with or without sight.
+- **Tests against the production build** on a desktop and a phone viewport. Every test also fails
+  on a console error, and axe checks WCAG 2.2 AA on every page in light, dark and right-to-left.
 
 ## Run it
 
@@ -34,6 +82,8 @@ npm run lint
 npm run test:e2e   # Playwright and axe (WCAG 2.2 AA) against the production build
 ```
 
+The first `test:e2e` run needs a browser: `npx playwright install --only-shell chromium`.
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Northvale Bank and its customers are fictional.
