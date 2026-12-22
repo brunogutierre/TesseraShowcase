@@ -71,6 +71,10 @@ e2e/                    Playwright specs: flows, navigation, axe in light, dark 
   it reads the same with or without sight.
 - **Tests against the production build** on a desktop and a phone viewport. Every test also fails
   on a console error, and axe checks WCAG 2.2 AA on every page in light, dark and right-to-left.
+- **Lighthouse budgets in CI.** Every pull request runs Lighthouse three times per page on the
+  production build and fails if the median drops below 90 for performance, 100 for accessibility,
+  95 for best practices or 90 for SEO, if LCP passes 2.5 s, CLS 0.1 or TBT 300 ms, or if the page
+  grows past 180 KB of compressed JavaScript or 200 KB in total.
 
 ## Run it
 
@@ -80,6 +84,7 @@ npm run dev        # http://localhost:5173/TesseraShowcase/
 npm run build      # type-check and build into dist/
 npm run lint
 npm run test:e2e   # Playwright and axe (WCAG 2.2 AA) against the production build
+npm run lighthouse # Lighthouse budgets against the production build (run npm run build first)
 ```
 
 The first `test:e2e` run needs a browser: `npx playwright install --only-shell chromium`.
