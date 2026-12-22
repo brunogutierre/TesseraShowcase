@@ -1,13 +1,50 @@
 import { Card } from '@brunogutierre/tessera-react';
+import type { ReactNode } from 'react';
+import { usePath } from './router';
+import { AppShell } from './shell/app-shell';
+
+interface Page {
+  title: string;
+  content: ReactNode;
+}
+
+function page(path: string): Page {
+  switch (path) {
+    case '/':
+      return { title: 'Overview', content: <Placeholder /> };
+    case '/transactions':
+      return { title: 'Transactions', content: <Placeholder /> };
+    case '/transfer':
+      return { title: 'Transfer money', content: <Placeholder /> };
+    case '/settings':
+      return { title: 'Settings', content: <Placeholder /> };
+    default:
+      return {
+        title: 'Page not found',
+        content: (
+          <p>
+            There is no page at this address. <a href="#/">Go to the overview</a>.
+          </p>
+        ),
+      };
+  }
+}
+
+function Placeholder() {
+  return (
+    <Card>
+      <p>This page is on its way.</p>
+    </Card>
+  );
+}
 
 /** Northvale Bank: a demo digital bank built only from the published Tessera packages. */
 export function App() {
+  const path = usePath();
+  const { title, content } = page(path);
   return (
-    <main className="page">
-      <h1>Northvale Bank</h1>
-      <Card as="section">
-        <p>Everyday banking, built with the Tessera React components.</p>
-      </Card>
-    </main>
+    <AppShell path={path} title={title}>
+      {content}
+    </AppShell>
   );
 }
