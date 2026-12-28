@@ -37,14 +37,19 @@ the Fintech theme. It is open source (MIT); a fuller version is planned for Tess
 
 A patient portal for a fictional clinic, built with
 [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) for Angular in the
-Care theme, in English and Canadian French. It is open source (MIT) and is being built one screen
-at a time: sign-in, dashboard, appointment booking, records and messages. Today it has the shell
-(navigation, language link, dark mode, right-to-left preview, skip link), the dashboard (the next
-appointment and how to prepare, unread messages, new results, the care team), the health record
-(a filtered list, and one prerendered page per record with lab values against their normal range)
-messages (threads with an unread filter, conversations and a reply form) and booking (four checked
-steps: who and why, day and time, how you will meet, review). Replies and bookings stay in the
-browser.
+Care theme, in English and Canadian French. It is open source (MIT). Replies and bookings stay in
+the browser.
+
+| Page          | What it shows                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Sign-in       | An email, then a one-time code (the demo shows it); errors per step, focus on each new heading     |
+| Dashboard     | The next appointment and how to prepare, unread messages, new results, the care team               |
+| Book          | Four checked steps: who and why, day and time (calendar and free times), how you will meet, review |
+| Health record | A list filtered by kind with a live count; one prerendered page per record, lab values vs. range   |
+| Messages      | Threads with an unread filter; conversations with a reply form                                     |
+
+Every page has the shell: navigation, the language link, dark mode, the right-to-left preview and
+a skip link.
 
 ## Stack
 
@@ -131,6 +136,9 @@ src/
   per locale into `clinic/en/` and `clinic/fr-CA/`, so no translation is looked up at run time and
   a missing French string fails the build. `clinic/` itself sends French browsers to `fr-CA/` and
   everyone else to `en/`.
+- **The demo session is an attribute, not a guard.** Sign-in sets a sessionStorage flag mirrored on
+  `<html data-clinic-session>`, applied before the first paint; both masthead states are in the
+  prerendered HTML and CSS shows one. Pages stay reachable without signing in, as a demo should.
 - **The language switch is a link**, not a setting: each language is its own page, so the link
   carries `hreflang` and `lang` and opens the same path in the other build.
 - **The right-to-left preview** sets `dir` on `<html>` for CSS and wraps the app in the CDK `dir`
