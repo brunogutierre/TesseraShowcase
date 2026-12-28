@@ -1,0 +1,100 @@
+.notice {
+  display: block;
+  margin-block-end: var(--tes-space-6);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--tes-space-5);
+  align-items: start;
+}
+
+/* The next visit is the reason most people open the portal: it takes the first row. */
+.next {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin-block: 0 var(--tes-space-4);
+  font-size: var(--tes-text-lg);
+}
+
+h3 {
+  margin-block: var(--tes-space-5) var(--tes-space-2);
+  font-size: var(--tes-text-md);
+}
+
+.card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-2);
+}
+
+.next p {
+  margin-block: 0 var(--tes-space-2);
+}
+
+.next__when {
+  font-size: var(--tes-text-xl);
+  font-weight: var(--tes-weight-semibold);
+}
+
+.next__what {
+  font-size: var(--tes-text-lg);
+}
+
+.next__who,
+.next__meta {
+  color: var(--tes-color-text-muted);
+}
+
+.next__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-3);
+}
+
+.next__prep {
+  margin-block-start: var(--tes-space-4);
+  max-inline-size: 65ch;
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li {
+  padding-block: var(--tes-space-3);
+  border-block-start: var(--tes-border-width) solid var(--tes-color-border);
+}
+
+.rows > li:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.rows__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-2);
+  font-weight: var(--tes-weight-medium);
+}
+
+.rows__sub {
+  display: block;
+  margin-block-start: var(--tes-space-1);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--tes-space-3);
+}
