@@ -20,7 +20,7 @@
 <div class="dashboard">
   <section tes-card variant="elevated" class="next" aria-labelledby="next-title">
     <h2 id="next-title" i18n="@@dashboard.next.title">Next appointment</h2>
-    @if (next) {
+    @if (next(); as next) {
       <p class="next__when">
         <time [attr.datetime]="next.start"
           >{{ text.day(next.start) }}, {{ text.time(next.start) }}</time
@@ -40,10 +40,10 @@
           {{ text.t(next.preparation) }}
         </p>
       }
-      @if (later.length) {
+      @if (later().length) {
         <h3 i18n="@@dashboard.later">After that</h3>
         <ul class="plain-list">
-          @for (appointment of later; track appointment.id) {
+          @for (appointment of later(); track appointment.id) {
             <li>
               <time [attr.datetime]="appointment.start">{{ text.day(appointment.start) }}</time>:
               {{ text.t(appointment.reason) }}
@@ -54,6 +54,11 @@
     } @else {
       <p i18n="@@dashboard.next.none">You have no upcoming appointments.</p>
     }
+    <p class="next__book">
+      <a tes-button variant="secondary" routerLink="/book" i18n="@@dashboard.book"
+        >Book an appointment</a
+      >
+    </p>
   </section>
 
   <section tes-card class="messages" aria-labelledby="messages-title">
