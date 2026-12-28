@@ -5,7 +5,9 @@ design system packages, exactly as a customer would use them.
 
 **Live site:** https://brunogutierre.github.io/TesseraShowcase/: a landing page that shows one
 card in three themes and links to each demo. Northvale Bank is at
-[`/bank/`](https://brunogutierre.github.io/TesseraShowcase/bank/).
+[`/bank/`](https://brunogutierre.github.io/TesseraShowcase/bank/), and the Lakeshore Family Clinic
+portal, still being built, at
+[`/clinic/`](https://brunogutierre.github.io/TesseraShowcase/clinic/).
 
 ![Northvale Bank overview: this month's money in and out, three account cards with progress bars, spending by category and recent activity](docs/overview.png)
 
@@ -31,11 +33,21 @@ the Fintech theme. It is open source (MIT); a fuller version is planned for Tess
 
 <img src="docs/overview-phone.png" alt="The overview on a phone: account cards stacked in one column" width="260">
 
+## Lakeshore Family Clinic
+
+A patient portal for a fictional clinic, built with
+[`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) for Angular in the
+Care theme, in English and Canadian French. It is open source (MIT) and is being built one screen
+at a time: sign-in, dashboard, appointment booking, records and messages. Today it has the shell
+(language link, dark mode, right-to-left preview, skip link) and a home page.
+
 ## Stack
 
-- React 19, TypeScript (strict) and Vite
-- `@brunogutierre/tessera-react`, `tessera-styles` and `tessera-tokens` from npm, never from the
-  Tessera source tree
+- Bank: React 19, TypeScript (strict) and Vite
+- Clinic: Angular 22 (zoneless, signals), prerendered by `@angular/ssr`, translated with
+  `@angular/localize`
+- `@brunogutierre/tessera`, `tessera-react`, `tessera-styles` and `tessera-tokens` from npm, never
+  from the Tessera source tree
 - Playwright and axe-core for end-to-end and accessibility tests
 - GitHub Pages, deployed by GitHub Actions on every push to `main`
 
@@ -45,6 +57,7 @@ the Fintech theme. It is open source (MIT); a fuller version is planned for Tess
 apps/
   landing/              the site root: plain HTML with Tessera's CSS classes, no framework
   bank/                 Northvale Bank (React), an npm workspace with its own Vite build
+  clinic/               Lakeshore Family Clinic (Angular), prerendered once per language
 scripts/assemble.mjs    copies each app's build into one Pages artifact (dist/bank/, …)
 e2e/                    Playwright specs: flows, navigation, axe in light, dark and RTL
 ```
@@ -61,6 +74,18 @@ src/
   components/           the transactions grid shared by two pages
   pages/                overview, transactions, transfer, settings (each with its own CSS)
   data/                 typed sample data: accounts, payees, 90 days of transactions, money
+```
+
+Inside `apps/clinic/`:
+
+```
+src/
+  index.html            Care theme on <html>; saved mode and direction applied before paint
+  app/app.ts            shell: skip link, masthead, language link, display toggles, footer
+  app/preferences.ts    dark mode (shared with the whole showcase) and the right-to-left preview
+  app/labels.ts         Tessera's built-in strings as $localize messages
+  app/pages/            one standalone component per route, loaded lazily
+  locale/               messages.fr-CA.json, the Canadian French translation
 ```
 
 ## Decisions
@@ -93,6 +118,16 @@ src/
   Aria locale, so arrow keys in tabs, menus and the grid follow the mirrored layout.
 - **No chart library.** Spending by category is a list with text values and decorative bars, so
   it reads the same with or without sight.
+- **The clinic is prerendered, one build per language.** `outputMode: "static"` renders every
+  route to HTML at build time, so the portal works on GitHub Pages with real paths (no hash), shows
+  content before JavaScript loads and hydrates afterwards. `@angular/localize` compiles one build
+  per locale into `clinic/en/` and `clinic/fr-CA/`, so no translation is looked up at run time and
+  a missing French string fails the build. `clinic/` itself sends French browsers to `fr-CA/` and
+  everyone else to `en/`.
+- **The language switch is a link**, not a setting: each language is its own page, so the link
+  carries `hreflang` and `lang` and opens the same path in the other build.
+- **The right-to-left preview** sets `dir` on `<html>` for CSS and wraps the app in the CDK `dir`
+  directive, so components that read the direction (arrow keys in grids and menus) follow it too.
 - **Tests against the production build** on a desktop and a phone viewport. Every test also fails
   on a console error, and axe checks WCAG 2.2 AA on every page in light, dark and right-to-left.
 - **Lighthouse budgets in CI.** Every pull request runs Lighthouse three times per page on the
@@ -105,6 +140,8 @@ src/
 ```bash
 npm install
 npm run dev        # the bank at http://localhost:5173/TesseraShowcase/bank/
+npm run dev -w @tessera-showcase/clinic     # the clinic in English, http://localhost:4200/TesseraShowcase/clinic/
+npm run dev:fr -w @tessera-showcase/clinic  # the clinic in French
 npm run build      # type-check, build every app and assemble them into dist/
 npm run preview    # serve dist/ at http://localhost:4173/TesseraShowcase/
 npm run lint
@@ -112,8 +149,12 @@ npm run test:e2e   # Playwright and axe (WCAG 2.2 AA) against the production bui
 npm run lighthouse # Lighthouse budgets against the production build (run npm run build first)
 ```
 
+After changing clinic text, `npm run i18n:extract -w @tessera-showcase/clinic` writes the English
+messages to `apps/clinic/src/locale/messages.json` (not committed) for comparison with the French
+file.
+
 The first `test:e2e` run needs a browser: `npx playwright install --only-shell chromium`.
 
 ## License
 
-[MIT](LICENSE). Northvale Bank and its customers are fictional.
+[MIT](LICENSE). Northvale Bank, Lakeshore Family Clinic and their customers and patients are fictional.
