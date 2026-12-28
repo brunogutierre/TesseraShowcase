@@ -49,6 +49,29 @@
       </ul>
     </nav>
     <div class="masthead__tools">
+      <!-- Both states are in the HTML; CSS shows one from <html data-clinic-session>. -->
+      <a
+        tes-button
+        variant="secondary"
+        size="sm"
+        class="account account--signed-out"
+        routerLink="/"
+        i18n="@@shell.signIn"
+        >Sign in</a
+      >
+      <span class="account account--signed-in">
+        <span class="account__name">{{ patient.givenName }} {{ patient.familyName }}</span>
+        <button
+          tes-button
+          variant="ghost"
+          size="sm"
+          type="button"
+          (click)="signOut()"
+          i18n="@@shell.signOut"
+        >
+          Sign out
+        </button>
+      </span>
       <a
         class="language"
         [href]="otherLocale().href"

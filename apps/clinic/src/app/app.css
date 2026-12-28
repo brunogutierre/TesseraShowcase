@@ -131,3 +131,18 @@
 .footer a {
   color: var(--tes-color-primary);
 }
+
+.account--signed-in {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tes-space-2);
+}
+
+.account__name {
+  font-weight: var(--tes-weight-medium);
+}
+
+:host-context([data-clinic-session]) .account--signed-out,
+:host-context(html:not([data-clinic-session])) .account--signed-in {
+  display: none;
+}
