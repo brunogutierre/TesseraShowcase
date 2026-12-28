@@ -3,7 +3,8 @@
 Live demo products built with the published [Tessera](https://github.com/brunogutierre/Tessera)
 design system packages, exactly as a customer would use them.
 
-**Live site:** https://brunogutierre.github.io/TesseraShowcase/
+**Live site:** https://brunogutierre.github.io/TesseraShowcase/ (Northvale Bank is at
+[`/bank/`](https://brunogutierre.github.io/TesseraShowcase/bank/))
 
 ![Northvale Bank overview: this month's money in and out, three account cards with progress bars, spending by category and recent activity](docs/overview.png)
 
@@ -40,6 +41,15 @@ the Fintech theme. It is open source (MIT); a fuller version is planned for Tess
 ## Architecture
 
 ```
+apps/
+  bank/                 Northvale Bank (React), an npm workspace with its own Vite build
+scripts/assemble.mjs    copies each app's build into one Pages artifact (dist/bank/, …)
+e2e/                    Playwright specs: flows, navigation, axe in light, dark and RTL
+```
+
+Inside `apps/bank/`:
+
+```
 src/
   main.tsx              Tessera CSS in layer order, saved preferences applied before render
   app.tsx               page lookup by route, TesseraProvider (locale follows the direction)
@@ -49,11 +59,15 @@ src/
   components/           the transactions grid shared by two pages
   pages/                overview, transactions, transfer, settings (each with its own CSS)
   data/                 typed sample data: accounts, payees, 90 days of transactions, money
-e2e/                    Playwright specs: flows, navigation, axe in light, dark and RTL
 ```
 
 ## Decisions
 
+- **One repository, one app per folder.** The showcase grows to a landing page, the bank and a
+  clinic portal. npm workspaces give each app its own dependencies and build, with one lockfile,
+  one CI and one Pages site; three apps do not need Nx or Turborepo. Each app builds into its own
+  folder and `scripts/assemble.mjs` puts them side by side. The site root forwards to `bank/` and
+  keeps the hash, so links shared before the move still open the same screen.
 - **Published packages only.** The demo installs Tessera from npm, so it shows what a real
   consumer gets, and a broken release shows up here first.
 - **Hash routing without a router library.** GitHub Pages serves static files only: hash URLs
@@ -83,8 +97,9 @@ e2e/                    Playwright specs: flows, navigation, axe in light, dark 
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/TesseraShowcase/
-npm run build      # type-check and build into dist/
+npm run dev        # the bank at http://localhost:5173/TesseraShowcase/bank/
+npm run build      # type-check, build every app and assemble them into dist/
+npm run preview    # serve dist/ at http://localhost:4173/TesseraShowcase/
 npm run lint
 npm run test:e2e   # Playwright and axe (WCAG 2.2 AA) against the production build
 npm run lighthouse # Lighthouse budgets against the production build (run npm run build first)

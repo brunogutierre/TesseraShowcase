@@ -1,0 +1,25 @@
+{
+  "name": "@tessera-showcase/bank",
+  "private": true,
+  "description": "Northvale Bank lite: a fictional digital bank built with tessera-react.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@brunogutierre/tessera-react": "^0.2.0",
+    "@brunogutierre/tessera-styles": "^0.5.0",
+    "@brunogutierre/tessera-tokens": "^0.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4"
+  }
+}

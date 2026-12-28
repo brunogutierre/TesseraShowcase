@@ -25,7 +25,7 @@ test('the skip link moves focus to the main content', async ({ page }) => {
   await expect(skip).toBeFocused();
   await skip.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
-  await expect(page).toHaveURL(/\/TesseraShowcase\/$/);
+  await expect(page).toHaveURL(/\/TesseraShowcase\/bank\/$/);
 });
 
 test('an unknown address shows a page that leads back', async ({ page }) => {
