@@ -1,0 +1,80 @@
+.step-title {
+  display: grid;
+  gap: var(--tes-space-1);
+  margin-block: var(--tes-space-4) var(--tes-space-5);
+  font-size: var(--tes-text-xl);
+}
+
+.step-title:focus {
+  outline: none;
+}
+
+.step-title__count {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+  font-weight: var(--tes-weight-medium);
+}
+
+.step {
+  display: grid;
+  gap: var(--tes-space-6);
+  max-inline-size: 40rem;
+}
+
+/* The month header spans the calendar, not the whole form. */
+tes-calendar {
+  display: block;
+  max-inline-size: 20rem;
+}
+
+.no-slots {
+  margin: 0;
+  color: var(--tes-color-text-muted);
+}
+
+.review {
+  display: grid;
+  gap: var(--tes-space-4);
+  margin: 0;
+}
+
+.review dt {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.review dd {
+  margin: var(--tes-space-1) 0 0;
+}
+
+/* Change links look like links but are buttons: they switch the step, not the page. */
+.change {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tes-color-primary);
+  font: inherit;
+  font-size: var(--tes-text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tes-space-3);
+}
+
+.done {
+  display: block;
+  max-inline-size: 40rem;
+  margin-block-end: var(--tes-space-5);
+}
+
+.done p {
+  margin: 0 0 var(--tes-space-2);
+}
+
+.done__when {
+  font-weight: var(--tes-weight-semibold);
+}
