@@ -1,0 +1,66 @@
+<article class="statement">
+  <h1 i18n="@@a11y.title">Accessibility statement</h1>
+  <p class="lede" i18n="@@a11y.lede">
+    Lakeshore Family Clinic wants everyone to be able to book care, read their record and write to
+    their care team, whatever device or assistive technology they use.
+  </p>
+
+  <h2 i18n="@@a11y.target.title">Our target</h2>
+  <p i18n="@@a11y.target.body">
+    This portal aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
+  </p>
+
+  <h2 i18n="@@a11y.expect.title">What you can expect</h2>
+  <ul>
+    <li i18n="@@a11y.expect.keyboard">
+      Every page works with a keyboard alone, with a visible focus and a link to skip to the
+      content.
+    </li>
+    <li i18n="@@a11y.expect.readers">
+      Page changes are announced: the title names the page, and focus moves to its heading.
+    </li>
+    <li i18n="@@a11y.expect.forms">
+      Forms say what is wrong next to the field and how to fix it, and never rely on colour alone.
+    </li>
+    <li i18n="@@a11y.expect.reflow">
+      On a phone, pages fit the screen without scrolling sideways; wide tables scroll on their own.
+    </li>
+    <li i18n="@@a11y.expect.display">Light and dark modes, and a right-to-left layout preview.</li>
+    <li i18n="@@a11y.expect.languages">
+      The whole portal in English and in Canadian French, with the page language set for screen
+      readers.
+    </li>
+  </ul>
+
+  <h2 i18n="@@a11y.testing.title">How we check it</h2>
+  <p i18n="@@a11y.testing.body">
+    Every change is tested before it is published: automated checks with axe on every page, in both
+    languages and in light and dark modes, on a desktop and a phone screen; end-to-end tests of each
+    task, including where focus goes after every page and step change; and Lighthouse, which must
+    score 100 for accessibility.
+  </p>
+
+  <h2 i18n="@@a11y.limits.title">Known limitations</h2>
+  <ul>
+    <li i18n="@@a11y.limits.calendar">
+      The booking calendar lets you pick a weekend day; the times list then says there are no free
+      times that day.
+    </li>
+    <li i18n="@@a11y.limits.demo">
+      This is a demo: replies and bookings last only until you reload the page.
+    </li>
+  </ul>
+
+  <h2 i18n="@@a11y.contact.title">Tell us about a problem</h2>
+  <p>
+    <ng-container i18n="@@a11y.contact.body"
+      >If something in the portal is hard to use, please
+      <a [href]="issues">open an issue on GitHub</a> and say which page and which device or
+      assistive technology you used.</ng-container
+    >
+  </p>
+
+  <p class="reviewed" i18n="@@a11y.reviewed">
+    Last reviewed on <time [attr.datetime]="reviewed">{{ text.date(reviewed) }}</time>.
+  </p>
+</article>
