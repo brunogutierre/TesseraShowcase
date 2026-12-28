@@ -3,6 +3,8 @@
   --gutter: max(var(--tes-space-5), (100% - 72rem) / 2 + var(--tes-space-5));
 
   display: grid;
+  /* minmax(0, …): a wide child (a data table) scrolls inside the page instead of widening it. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   min-block-size: 100dvh;
 }
@@ -27,7 +29,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--tes-space-3) var(--tes-space-6);
   padding: var(--tes-space-3) var(--gutter);
   border-block-end: var(--tes-border-width) solid var(--tes-color-border);
@@ -52,8 +53,39 @@
   stroke-linecap: round;
 }
 
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tes-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: var(--tes-space-2) var(--tes-space-3);
+  border-radius: var(--tes-radius-md);
+  color: var(--tes-color-text);
+  font-weight: var(--tes-weight-medium);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--tes-color-hover);
+}
+
+/* The current page: a thick underline, not colour alone. */
+.nav a[aria-current='page'] {
+  color: var(--tes-color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+}
+
 .masthead__tools {
   display: flex;
+  margin-inline-start: auto;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--tes-space-2);
