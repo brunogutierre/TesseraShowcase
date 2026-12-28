@@ -11,39 +11,40 @@
   orientation="horizontal"
 >
   @for (kind of kinds; track kind) {
-  <label tes-choice>
-    <input
-      #box
-      type="checkbox"
-      tes-checkbox
-      [checked]="shown().has(kind)"
-      (change)="toggle(kind, $event)"
-    />
-    {{ kindLabels[kind] }}
-  </label>
+    <label tes-choice>
+      <input
+        #box
+        type="checkbox"
+        tes-checkbox
+        [checked]="shown().has(kind)"
+        (change)="toggle(kind, $event)"
+      />
+      {{ kindLabels[kind] }}
+    </label>
   }
 </fieldset>
 
 <p class="count" role="status">
-  <ng-container i18n="@@records.count"
-    >{records().length, plural, =0 {No records match the filter} =1 {1 record} other {{{
-    records().length }} records}}</ng-container
-  >
+  <ng-container i18n="@@records.count">{records().length, plural,
+    =0 {No records match the filter}
+    =1 {1 record}
+    other {{{ records().length }} records}
+  }</ng-container>
 </p>
 
 <ul class="record-list">
   @for (record of records(); track record.id) {
-  <li class="record">
-    <a class="record__title" [routerLink]="[record.id]">{{ text.t(record.title) }}</a>
-    <p class="record__meta">
-      <span>{{ kindLabels[record.kind] }}</span>
-      <time [attr.datetime]="record.date">{{ text.date(record.date) }}</time>
-      <span>{{ clinicians[record.clinicianId].name }}</span>
-      @if (record.flag) {
-      <tes-badge [tone]="flagTones[record.flag]">{{ flagLabels[record.flag] }}</tes-badge>
-      }
-    </p>
-    <p class="record__summary">{{ text.t(record.summary) }}</p>
-  </li>
+    <li class="record">
+      <a class="record__title" [routerLink]="[record.id]">{{ text.t(record.title) }}</a>
+      <p class="record__meta">
+        <span>{{ kindLabels[record.kind] }}</span>
+        <time [attr.datetime]="record.date">{{ text.date(record.date) }}</time>
+        <span>{{ clinicians[record.clinicianId].name }}</span>
+        @if (record.flag) {
+          <tes-badge [tone]="flagTones[record.flag]">{{ flagLabels[record.flag] }}</tes-badge>
+        }
+      </p>
+      <p class="record__summary">{{ text.t(record.summary) }}</p>
+    </li>
   }
 </ul>
