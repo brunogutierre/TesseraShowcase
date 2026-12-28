@@ -4,6 +4,7 @@
       "startServerCommand": "npm run preview -- --port 4174 --strictPort",
       "startServerReadyPattern": "Local",
       "url": [
+        "http://localhost:4174/TesseraShowcase/",
         "http://localhost:4174/TesseraShowcase/bank/#/",
         "http://localhost:4174/TesseraShowcase/bank/#/transactions",
         "http://localhost:4174/TesseraShowcase/bank/#/transfer",
