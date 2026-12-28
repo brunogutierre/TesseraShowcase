@@ -20,7 +20,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     start: '2027-03-02T10:00:00-05:00',
     minutes: 45,
     clinicianId: 'leblanc',
-    reason: { en: 'Physiotherapy: left knee', 'fr-CA': 'Physiothérapie : genou gauche' },
+    reason: { en: 'Physiotherapy: left knee', 'fr-CA': 'Physiothérapie\u00a0: genou gauche' },
     mode: 'in-person',
     preparation: {
       en: 'Wear shorts or loose trousers, and bring your exercise sheet.',
