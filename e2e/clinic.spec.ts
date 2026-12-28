@@ -30,6 +30,23 @@ test('the page is prerendered: its content is in the HTML before any script runs
   expect(html).toContain('<base href="/TesseraShowcase/clinic/en/">');
 });
 
+test('the prerendered page is hydrated, not drawn again', async ({ page }) => {
+  // Drawing it again would flash and shift the layout (Lighthouse CLS), and lose early clicks.
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      (window as unknown as { prerendered: Element | null }).prerendered =
+        document.querySelector('main h1');
+    });
+  });
+  await page.goto(DASHBOARD, { waitUntil: 'networkidle' });
+  const reused = await page.evaluate(
+    () =>
+      document.querySelector('main h1') ===
+      (window as unknown as { prerendered: Element | null }).prerendered,
+  );
+  expect(reused).toBe(true);
+});
+
 test('the language link opens the same page in the other language', async ({ page }) => {
   await page.goto(DASHBOARD);
   const french = page.getByRole('link', { name: 'Français' });
