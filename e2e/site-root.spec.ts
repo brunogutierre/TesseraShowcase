@@ -51,3 +51,12 @@ test('the landing page does not scroll sideways', async ({ page }) => {
   );
   expect(overflow).toBe(0);
 });
+
+test('the landing page leads to the clinic demo', async ({ page }) => {
+  await page.goto('/TesseraShowcase/');
+  await page.getByRole('link', { name: 'Open Lakeshore Family Clinic' }).click();
+  await expect(page).toHaveURL(/\/TesseraShowcase\/clinic\/en\/$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Sign in to your portal' }),
+  ).toBeVisible();
+});
