@@ -1,6 +1,14 @@
 import { Dir } from '@angular/cdk/bidi';
 import { PlatformLocation } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, LOCALE_ID } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  type ElementRef,
+  inject,
+  LOCALE_ID,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TesButton } from '@brunogutierre/tessera';
@@ -27,9 +35,8 @@ export class App {
   readonly #locale = inject(LOCALE_ID);
   readonly #other = OTHER_LOCALE[this.#locale] ?? { code: 'en', name: 'English' };
   // A built locale lives under <site>/<locale>/; the dev server serves one locale at <site>/.
-  readonly #siteBase = inject(PlatformLocation)
-    .getBaseHrefFromDOM()
-    .replace(new RegExp(`${this.#locale}/$`), '');
+  readonly #baseHref = inject(PlatformLocation).getBaseHrefFromDOM();
+  readonly #siteBase = this.#baseHref.replace(new RegExp(`${this.#locale}/$`), '');
   readonly #path = toSignal(
     this.#router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -37,6 +44,18 @@ export class App {
     ),
     { initialValue: this.#router.url },
   );
+
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  /** This page's own address plus the fragment, so the link also works before hydration. */
+  protected readonly skipHref = computed(
+    () => `${this.#baseHref}${this.#path().slice(1).split('#')[0] ?? ''}#main`,
+  );
+
+  protected skipToContent(event: Event): void {
+    event.preventDefault();
+    this.main().nativeElement.focus();
+  }
 
   /** The showcase landing page, one level above the clinic. */
   protected readonly showcaseHref = this.#siteBase.replace(/[^/]+\/$/, '');

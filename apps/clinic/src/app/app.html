@@ -1,5 +1,8 @@
 <div class="shell" [dir]="prefs.rtl() ? 'rtl' : 'ltr'">
-  <a class="skip-link" href="#main" i18n="@@shell.skip">Skip to content</a>
+  <!-- With <base href>, a bare "#main" would point at the locale's home page, not this page. -->
+  <a class="skip-link" [href]="skipHref()" (click)="skipToContent($event)" i18n="@@shell.skip"
+    >Skip to content</a
+  >
   <header class="masthead">
     <a class="wordmark" routerLink="/">
       <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -42,7 +45,7 @@
     </div>
   </header>
 
-  <main id="main" class="page" tabindex="-1">
+  <main #main id="main" class="page" tabindex="-1">
     <router-outlet />
   </main>
 
