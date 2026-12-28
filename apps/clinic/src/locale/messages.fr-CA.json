@@ -128,6 +128,25 @@
     "book.error.day": "Choisissez un jour.",
     "book.error.time": "Choisissez une heure.",
     "book.error.mode": "Choisissez comment vous vous rencontrerez.",
-    "dashboard.book": "Prendre rendez-vous"
+    "dashboard.book": "Prendre rendez-vous",
+    "shell.signIn": "Se connecter",
+    "shell.signOut": "Se déconnecter",
+    "title.signIn": "Connexion",
+    "signIn.title": "Connexion à votre portail",
+    "signIn.lede": "Nous envoyons un code à usage unique à votre adresse courriel. Aucun mot de passe à retenir.",
+    "signIn.demo.heading": "Compte de démonstration",
+    "signIn.demo.body": "L’adresse de {$INTERPOLATION} {$INTERPOLATION_1}, la patiente de démonstration, est déjà remplie. Rien n’est envoyé.",
+    "signIn.email": "Adresse courriel",
+    "signIn.sendCode": "M’envoyer un code",
+    "signIn.code.title": "Entrez votre code",
+    "signIn.code.lede": "Nous avons envoyé un code de 6 chiffres à {$INTERPOLATION}. Il est valide 10 minutes.",
+    "signIn.demo.code": "Le code pour cette démo est {$INTERPOLATION}.",
+    "signIn.code": "Code à usage unique",
+    "signIn.verify": "Se connecter",
+    "signIn.change": "Utiliser un autre courriel",
+    "signIn.error.emailEmpty": "Entrez votre adresse courriel.",
+    "signIn.error.emailFormat": "Entrez une adresse courriel comme nom@exemple.com.",
+    "signIn.error.codeLength": "Entrez les 6 chiffres du code.",
+    "signIn.error.codeWrong": "Ce code n’est pas le bon. Vérifiez-le et réessayez."
   }
 }

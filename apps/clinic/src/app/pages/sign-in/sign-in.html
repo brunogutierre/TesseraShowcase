@@ -1,0 +1,65 @@
+<div class="sign-in">
+  @if (stage() === 'email') {
+    <h1 #heading tabindex="-1" i18n="@@signIn.title">Sign in to your portal</h1>
+    <p class="lede" i18n="@@signIn.lede">
+      We send a one-time code to your email address. No password to remember.
+    </p>
+    <tes-alert tone="info" class="demo" heading="Demo account" i18n-heading="@@signIn.demo.heading">
+      <ng-container i18n="@@signIn.demo.body"
+        >The address of {{ patient.givenName }} {{ patient.familyName }}, the demo patient, is
+        filled in. Nothing is sent.</ng-container
+      >
+    </tes-alert>
+    <form class="form" novalidate (submit)="sendCode($event)">
+      <tes-form-field label="Email address" i18n-label="@@signIn.email" [error]="error()">
+        <input
+          tes-input
+          type="email"
+          autocomplete="email"
+          required
+          [value]="email()"
+          (input)="editEmail($event)"
+        />
+      </tes-form-field>
+      <button tes-button variant="primary" type="submit" i18n="@@signIn.sendCode">
+        Send me a code
+      </button>
+    </form>
+  } @else {
+    <h1 #heading tabindex="-1" i18n="@@signIn.code.title">Enter your code</h1>
+    <p class="lede" i18n="@@signIn.code.lede">
+      We sent a 6-digit code to {{ maskedEmail() }}. It works for 10 minutes.
+    </p>
+    <tes-alert tone="info" class="demo" heading="Demo account" i18n-heading="@@signIn.demo.heading">
+      <ng-container i18n="@@signIn.demo.code"
+        >The code for this demo is {{ demoCode }}.</ng-container
+      >
+    </tes-alert>
+    <form class="form" novalidate (submit)="verify($event)">
+      <tes-form-field label="One-time code" i18n-label="@@signIn.code" [error]="error()">
+        <input
+          tes-input
+          class="code"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="12"
+          required
+          [value]="code()"
+          (input)="editCode($event)"
+        />
+      </tes-form-field>
+      <div class="actions">
+        <button tes-button variant="primary" type="submit" i18n="@@signIn.verify">Sign in</button>
+        <button
+          tes-button
+          variant="ghost"
+          type="button"
+          (click)="changeEmail()"
+          i18n="@@signIn.change"
+        >
+          Use another email
+        </button>
+      </div>
+    </form>
+  }
+</div>
