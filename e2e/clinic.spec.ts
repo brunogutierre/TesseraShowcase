@@ -94,13 +94,15 @@ for (const [name, path] of [
   }
 }
 
-test('the portal does not scroll sideways', async ({ page }) => {
-  await page.goto(DASHBOARD);
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
-});
+for (const path of ['dashboard', 'records', 'records/r-cbc']) {
+  test(`${path} does not scroll sideways`, async ({ page }) => {
+    await page.goto(`${FR}${path}`);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+}
 
 test.describe('the dashboard', () => {
   test.beforeEach(async ({ page }) => {
@@ -141,4 +143,76 @@ test('dates and times follow the French conventions in French', async ({ page })
   await expect(next).toContainText('jeudi 18 février, 14 h 30');
   await expect(next).toContainText('Bilan de santé annuel');
   await expect(page.getByRole('heading', { name: 'Messages 2 non lus' })).toBeVisible();
+});
+
+test.describe('the health record', () => {
+  const RECORDS = `${EN}records`;
+
+  test('lists every record and filters by kind', async ({ page }) => {
+    await page.goto(RECORDS);
+    const list = page.getByRole('main').getByRole('list');
+    await expect(list.getByRole('listitem')).toHaveCount(5);
+    await expect(page.getByRole('status')).toHaveText('5 records');
+    await page.getByRole('checkbox', { name: 'Lab result' }).uncheck();
+    await expect(list.getByRole('listitem')).toHaveCount(3);
+    await expect(page.getByRole('status')).toHaveText('3 records');
+    for (const kind of ['Imaging', 'Immunization', 'Visit note']) {
+      await page.getByRole('checkbox', { name: kind }).uncheck();
+    }
+    await expect(page.getByRole('status')).toHaveText('No records match the filter');
+  });
+
+  test('opens a lab result with its values, and focus lands on its heading', async ({ page }) => {
+    await page.goto(RECORDS);
+    await page.getByRole('link', { name: 'Complete blood count' }).click();
+    await expect(page).toHaveURL(/records\/r-cbc$/);
+    await expect(page).toHaveTitle('Complete blood count · Lakeshore Family Clinic');
+    const heading = page.getByRole('heading', { level: 1, name: 'Complete blood count' });
+    await expect(heading).toBeFocused();
+    const table = page.getByRole('table', { name: 'Values' });
+    await expect(table.getByRole('row')).toHaveCount(4);
+    await expect(table.getByRole('row', { name: /White blood cells/ })).toContainText(
+      '6.2 × 10⁹/L',
+    );
+    await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link').click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Your health record' })).toBeFocused();
+  });
+
+  test('every record has its own prerendered page', async ({ request }) => {
+    const html = await (await request.get(`${RECORDS}/r-knee-xray/`)).text();
+    expect(html).toContain('Left knee X-ray');
+    expect(html).toContain('<title>Left knee X-ray · Lakeshore Family Clinic</title>');
+  });
+
+  test('numbers follow the French conventions in French', async ({ page }) => {
+    await page.goto(`${FR}records/r-cbc`);
+    const table = page.getByRole('table', { name: 'Valeurs' });
+    await expect(table.getByRole('row', { name: /Globules blancs/ })).toContainText('6,2 × 10⁹/L');
+  });
+
+  test('the navigation marks the current page', async ({ page }) => {
+    await page.goto(RECORDS);
+    const nav = page.getByRole('navigation', { name: 'Portal' });
+    await expect(nav.getByRole('link', { name: 'Health record' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await nav.getByRole('link', { name: 'Dashboard' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Hello, Élise' })).toBeFocused();
+    await expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  for (const path of ['records', 'records/r-cbc']) {
+    for (const mode of ['light', 'dark']) {
+      test(`${path} has no axe violations in ${mode} mode`, async ({ page }) => {
+        await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+        await page.goto(`${EN}${path}`);
+        await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
+        await expectNoAxeViolations(page);
+      });
+    }
+  }
 });

@@ -7,6 +7,8 @@
         "http://localhost:4174/TesseraShowcase/",
         "http://localhost:4174/TesseraShowcase/clinic/en/dashboard/",
         "http://localhost:4174/TesseraShowcase/clinic/fr-CA/dashboard/",
+        "http://localhost:4174/TesseraShowcase/clinic/en/records/",
+        "http://localhost:4174/TesseraShowcase/clinic/en/records/r-cbc/",
         "http://localhost:4174/TesseraShowcase/bank/#/",
         "http://localhost:4174/TesseraShowcase/bank/#/transactions",
         "http://localhost:4174/TesseraShowcase/bank/#/transfer",
