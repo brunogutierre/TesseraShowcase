@@ -98,20 +98,6 @@ test('an unknown portal address shows the not-found page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign in to your portal');
 });
 
-for (const [name, path] of [
-  ['English', EN],
-  ['French', FR],
-] as const) {
-  for (const mode of ['light', 'dark']) {
-    test(`the ${name} dashboard has no axe violations in ${mode} mode`, async ({ page }) => {
-      await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
-      await page.goto(`${path}dashboard`);
-      await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
-      await expectNoAxeViolations(page);
-    });
-  }
-}
-
 for (const path of [
   'dashboard',
   'book',
@@ -229,17 +215,6 @@ test.describe('the health record', () => {
       'page',
     );
   });
-
-  for (const path of ['records', 'records/r-cbc']) {
-    for (const mode of ['light', 'dark']) {
-      test(`${path} has no axe violations in ${mode} mode`, async ({ page }) => {
-        await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
-        await page.goto(`${EN}${path}`);
-        await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
-        await expectNoAxeViolations(page);
-      });
-    }
-  }
 });
 
 test.describe('messages', () => {
@@ -284,17 +259,6 @@ test.describe('messages', () => {
     await expect(messages.last()).toContainText('You');
     await expect(messages.last()).toContainText('Thanks Marc, I will try them tomorrow.');
   });
-
-  for (const path of ['messages', 'messages/m-exercises']) {
-    for (const mode of ['light', 'dark']) {
-      test(`${path} has no axe violations in ${mode} mode`, async ({ page }) => {
-        await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
-        await page.goto(`${EN}${path}`);
-        await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
-        await expectNoAxeViolations(page);
-      });
-    }
-  }
 });
 
 test.describe('booking', () => {
@@ -444,4 +408,45 @@ test.describe('sign-in', () => {
       await expectNoAxeViolations(page);
     });
   }
+});
+
+const PAGES = [
+  '',
+  'dashboard',
+  'book',
+  'records',
+  'records/r-cbc',
+  'messages',
+  'messages/m-exercises',
+  'accessibility',
+];
+
+test.describe('axe on every page', () => {
+  for (const [language, base] of [
+    ['English', EN],
+    ['French', FR],
+  ] as const) {
+    for (const mode of ['light', 'dark']) {
+      for (const path of PAGES) {
+        test(`${language} /${path} in ${mode} mode`, async ({ page }) => {
+          await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+          await page.goto(`${base}${path}`);
+          await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
+          await expectNoAxeViolations(page);
+        });
+      }
+    }
+  }
+});
+
+test('the accessibility statement is linked from every page', async ({ page }) => {
+  await page.goto(`${EN}records`);
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Accessibility' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Accessibility statement' }),
+  ).toBeFocused();
+  await expect(page.getByRole('link', { name: 'open an issue on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/brunogutierre/TesseraShowcase/issues',
+  );
 });
