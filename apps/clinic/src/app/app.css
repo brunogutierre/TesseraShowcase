@@ -53,9 +53,14 @@
   stroke-linecap: round;
 }
 
+.nav {
+  /* On a phone the links stay on one row and scroll sideways rather than stacking. */
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
 .nav ul {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--tes-space-1);
   margin: 0;
   padding: 0;
@@ -64,6 +69,7 @@
 
 .nav a {
   display: block;
+  white-space: nowrap;
   padding: var(--tes-space-2) var(--tes-space-3);
   border-radius: var(--tes-radius-md);
   color: var(--tes-color-text);

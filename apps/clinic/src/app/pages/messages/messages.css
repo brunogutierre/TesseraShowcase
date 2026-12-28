@@ -1,0 +1,50 @@
+.filter {
+  margin-block-end: var(--tes-space-4);
+}
+
+.threads {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--tes-border-width) solid var(--tes-color-border);
+}
+
+.thread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-2) var(--tes-space-3);
+  padding-block: var(--tes-space-4);
+  border-block-end: var(--tes-border-width) solid var(--tes-color-border);
+}
+
+.thread__subject {
+  color: var(--tes-color-primary);
+  font-size: var(--tes-text-lg);
+  font-weight: var(--tes-weight-medium);
+}
+
+/* Unread threads read heavier, and carry a badge: weight is not the only cue. */
+.thread--unread .thread__subject {
+  font-weight: var(--tes-weight-bold);
+}
+
+.thread__meta,
+.thread__preview {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.thread__meta {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.thread__preview {
+  display: -webkit-box;
+  overflow: hidden;
+  max-inline-size: 70ch;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

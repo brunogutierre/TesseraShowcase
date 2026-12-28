@@ -1,4 +1,5 @@
 import type { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { MESSAGE_THREADS } from './data/messages';
 import { findRecord } from './data/records';
 import { injectText } from './data/text';
 
@@ -27,6 +28,22 @@ export const routes: Routes = [
       return `${name} · ${clinic}`;
     },
     loadComponent: () => import('./pages/records/record-detail').then((m) => m.RecordDetail),
+  },
+  {
+    path: 'messages',
+    title: $localize`:@@messages.title:Messages` + ` · ${clinic}`,
+    loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
+  },
+  {
+    path: 'messages/:id',
+    title: (route: ActivatedRouteSnapshot) => {
+      const thread = MESSAGE_THREADS.find((t) => t.id === route.paramMap.get('id'));
+      const name = thread
+        ? injectText().t(thread.subject)
+        : $localize`:@@thread.missing.title:Conversation not found`;
+      return `${name} · ${clinic}`;
+    },
+    loadComponent: () => import('./pages/messages/thread').then((m) => m.Thread),
   },
   {
     path: '**',

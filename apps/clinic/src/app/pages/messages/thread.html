@@ -1,0 +1,59 @@
+<tes-breadcrumbs>
+  <li><a routerLink="/messages" i18n="@@messages.title">Messages</a></li>
+  @if (thread(); as thread) {
+    <li aria-current="page">{{ text.t(thread.subject) }}</li>
+  }
+</tes-breadcrumbs>
+
+@if (thread(); as thread) {
+  <h1>{{ text.t(thread.subject) }}</h1>
+  <p class="lede" i18n="@@thread.with">
+    With {{ clinicians[thread.clinicianId].name }},
+    {{ text.t(clinicians[thread.clinicianId].role) }}
+  </p>
+
+  <ol class="conversation" aria-label="Conversation" i18n-aria-label="@@thread.conversation">
+    @for (message of thread.messages; track $index) {
+      <li class="message" [class.message--mine]="message.from === 'patient'">
+        <p class="message__meta">
+          <strong>
+            @if (message.from === 'patient') {
+              <ng-container i18n="@@thread.you">You</ng-container>
+            } @else {
+              {{ clinicians[message.from].name }}
+            }
+          </strong>
+          <time [attr.datetime]="message.date"
+            >{{ text.date(message.date) }}, {{ text.time(message.date) }}</time
+          >
+        </p>
+        <p class="message__body">{{ text.t(message.body) }}</p>
+      </li>
+    }
+  </ol>
+
+  <form class="reply" (submit)="send($event)" novalidate>
+    <tes-form-field
+      label="Reply"
+      i18n-label="@@thread.reply.label"
+      hint="Not for emergencies: call 911 or go to the nearest emergency room."
+      i18n-hint="@@thread.reply.hint"
+      [error]="error()"
+    >
+      <textarea tes-input rows="4" required [value]="draft()" (input)="edit($event)"></textarea>
+    </tes-form-field>
+    <button tes-button variant="primary" type="submit" i18n="@@thread.reply.send">Send</button>
+  </form>
+  <div class="sent" aria-live="polite">
+    @if (sent()) {
+      <tes-alert tone="success" i18n="@@thread.reply.sent"
+        >Message sent. Your care team answers within two business days.</tes-alert
+      >
+    }
+  </div>
+} @else {
+  <h1 i18n="@@thread.missing.title">Conversation not found</h1>
+  <p class="lede" i18n="@@thread.missing.body">
+    This conversation is not in your messages. Go back to your messages to see all of them.
+  </p>
+}

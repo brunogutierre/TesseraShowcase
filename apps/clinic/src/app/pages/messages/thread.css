@@ -1,0 +1,58 @@
+tes-breadcrumbs {
+  display: block;
+  margin-block-end: var(--tes-space-4);
+}
+
+.conversation {
+  display: grid;
+  gap: var(--tes-space-4);
+  margin: 0 0 var(--tes-space-8);
+  padding: 0;
+  list-style: none;
+}
+
+/* The clinician's messages sit at the start, the patient's at the end, as in any chat. */
+.message {
+  justify-self: start;
+  max-inline-size: min(100%, 60ch);
+  padding: var(--tes-space-3) var(--tes-space-4);
+  border: var(--tes-border-width) solid var(--tes-color-border);
+  border-radius: var(--tes-radius-lg);
+  background: var(--tes-color-surface-raised);
+}
+
+.message--mine {
+  justify-self: end;
+  border-color: transparent;
+  background: var(--tes-color-primary-subtle);
+  color: var(--tes-color-on-primary-subtle);
+}
+
+.message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tes-space-1) var(--tes-space-3);
+  margin: 0 0 var(--tes-space-1);
+  font-size: var(--tes-text-sm);
+}
+
+.message__body {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.reply {
+  display: grid;
+  justify-items: start;
+  gap: var(--tes-space-3);
+  max-inline-size: 60ch;
+}
+
+.reply tes-form-field {
+  justify-self: stretch;
+}
+
+.sent {
+  max-inline-size: 60ch;
+  margin-block-start: var(--tes-space-4);
+}
