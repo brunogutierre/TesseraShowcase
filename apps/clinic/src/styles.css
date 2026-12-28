@@ -1,0 +1,19 @@
+/* Tessera first (layer order, tokens, base and components), then the portal's own rules. */
+@import '@brunogutierre/tessera/styles/tessera.css';
+
+body {
+  margin: 0;
+}
+
+/* Page headings share one rhythm across every screen. */
+h1 {
+  margin-block: 0 var(--tes-space-2);
+  font-size: var(--tes-text-2xl);
+  line-height: var(--tes-leading-tight);
+}
+
+.lede {
+  margin-block: 0 var(--tes-space-6);
+  max-inline-size: 60ch;
+  color: var(--tes-color-text-muted);
+}
