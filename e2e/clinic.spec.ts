@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { expect, expectNoAxeViolations, test } from './fixtures';
 
 const EN = '/TesseraShowcase/clinic/en/';
@@ -111,7 +112,14 @@ for (const [name, path] of [
   }
 }
 
-for (const path of ['dashboard', 'records', 'records/r-cbc', 'messages', 'messages/m-exercises']) {
+for (const path of [
+  'dashboard',
+  'book',
+  'records',
+  'records/r-cbc',
+  'messages',
+  'messages/m-exercises',
+]) {
   test(`${path} does not scroll sideways`, async ({ page }) => {
     await page.goto(`${FR}${path}`);
     const overflow = await page.evaluate(
@@ -286,5 +294,101 @@ test.describe('messages', () => {
         await expectNoAxeViolations(page);
       });
     }
+  }
+});
+
+test.describe('booking', () => {
+  const BOOK = `${EN}book`;
+  const stepHeading = (page: Page, step: number) =>
+    page.getByRole('heading', { level: 2, name: new RegExp(`^Step ${String(step)} of 4`) });
+
+  test('books an appointment in four checked steps and shows it on the dashboard', async ({
+    page,
+  }) => {
+    await page.goto(BOOK);
+    const next = page.getByRole('button', { name: 'Continue' });
+
+    await next.click();
+    await expect(page.getByRole('group', { name: 'Who do you want to see?' })).toContainText(
+      'Choose who you want to see.',
+    );
+    await expect(page.getByRole('textbox', { name: 'Reason for the visit' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    await page.getByRole('radio', { name: 'Dr. Amélie Gagnon, Family physician' }).check();
+    await page.getByRole('textbox', { name: 'Reason for the visit' }).fill('Sore throat');
+    await next.click();
+
+    await expect(stepHeading(page, 2)).toBeFocused();
+    await page.getByRole('button', { name: 'Saturday, February 20, 2027' }).click();
+    await expect(page.getByText('No free times that day.')).toBeVisible();
+    await page.getByRole('button', { name: 'Wednesday, February 17, 2027' }).click();
+    await next.click();
+    await expect(page.getByRole('group', { name: /^Time on/ })).toContainText('Choose a time.');
+    await page.getByRole('radio', { name: '10:00 AM' }).check();
+    await next.click();
+
+    await expect(stepHeading(page, 3)).toBeFocused();
+    await page.getByRole('radio', { name: 'Video visit' }).check();
+    await next.click();
+
+    await expect(stepHeading(page, 4)).toBeFocused();
+    await page.getByRole('button', { name: 'Change day and time' }).click();
+    await expect(stepHeading(page, 2)).toBeFocused();
+    await expect(page.getByRole('radio', { name: '10:00 AM' })).toBeChecked();
+    await next.click();
+    await next.click();
+    await expect(page.getByText('Wednesday, February 17, 10:00 AM')).toBeVisible();
+    await page.getByRole('button', { name: 'Book the appointment' }).click();
+
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Your appointment is booked' }),
+    ).toBeFocused();
+    await page.getByRole('link', { name: 'Go to the dashboard' }).click();
+    const nextVisit = page.getByRole('region', { name: 'Next appointment' });
+    await expect(nextVisit).toContainText('Wednesday, February 17, 10:00 AM');
+    await expect(nextVisit).toContainText('Sore throat');
+    await expect(nextVisit).toContainText('Video visit');
+  });
+
+  test('a booked time is no longer offered', async ({ page }) => {
+    const chooseWednesday = async () => {
+      await page.getByRole('radio', { name: /Gagnon/ }).check();
+      await page.getByRole('textbox', { name: 'Reason for the visit' }).fill('Follow-up');
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Wednesday, February 17, 2027' }).click();
+    };
+    await page.goto(BOOK);
+    await chooseWednesday();
+    await expect(page.getByRole('radio')).toHaveCount(6);
+    await page.getByRole('radio', { name: '10:00 AM' }).check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('radio', { name: 'At the clinic' }).check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Book the appointment' }).click();
+    // Back to the form without a reload: the booking lives in this visit's memory.
+    await page
+      .getByRole('navigation', { name: 'Portal' })
+      .getByRole('link', { name: 'Dashboard' })
+      .click();
+    await page.getByRole('link', { name: 'Book an appointment' }).click();
+    await chooseWednesday();
+    await expect(page.getByRole('radio')).toHaveCount(5);
+    await expect(page.getByRole('radio', { name: '10:00 AM' })).toHaveCount(0);
+  });
+
+  for (const mode of ['light', 'dark']) {
+    test(`the booking steps have no axe violations in ${mode} mode`, async ({ page }) => {
+      await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+      await page.goto(BOOK);
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await expectNoAxeViolations(page);
+      await page.getByRole('radio', { name: /Gagnon/ }).check();
+      await page.getByRole('textbox', { name: 'Reason for the visit' }).fill('Check-up');
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Wednesday, February 17, 2027' }).click();
+      await expectNoAxeViolations(page);
+    });
   }
 });
