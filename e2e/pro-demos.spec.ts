@@ -16,7 +16,8 @@ test.describe('Tessera Pro: Kestrel admin console', () => {
   for (const locale of ['en', 'fr-CA']) {
     test(`the ${locale} console loads with no WCAG 2.2 AA violations`, async ({ page }) => {
       await page.goto(`/TesseraShowcase/admin/${locale}/`);
-      await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
+      // Any page heading: the console's own tests check its wording in each language.
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expectNoAxeViolations(page);
     });
   }
