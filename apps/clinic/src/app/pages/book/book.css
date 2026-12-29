@@ -1,18 +1,14 @@
+.stepper {
+  margin-block: var(--tes-space-4) var(--tes-space-6);
+}
+
 .step-title {
-  display: grid;
-  gap: var(--tes-space-1);
   margin-block: var(--tes-space-4) var(--tes-space-5);
   font-size: var(--tes-text-xl);
 }
 
 .step-title:focus {
   outline: none;
-}
-
-.step-title__count {
-  color: var(--tes-color-text-muted);
-  font-size: var(--tes-text-sm);
-  font-weight: var(--tes-weight-medium);
 }
 
 .step {

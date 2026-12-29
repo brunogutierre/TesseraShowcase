@@ -272,10 +272,13 @@ test.describe('booking', () => {
     await page.goto(BOOK);
     const next = page.getByRole('button', { name: 'Continue' });
 
+    const stepper = page.getByRole('navigation', { name: 'Booking steps' });
+    await expect(stepper.locator('[aria-current="step"]')).toContainText('Who and why');
     await next.click();
     await expect(page.getByRole('group', { name: 'Who do you want to see?' })).toContainText(
       'Choose who you want to see.',
     );
+    await expect(stepper.locator('[aria-current="step"]')).toContainText('has errors');
     await expect(page.getByRole('textbox', { name: 'Reason for the visit' })).toHaveAttribute(
       'aria-invalid',
       'true',
@@ -293,6 +296,16 @@ test.describe('booking', () => {
     await page.getByRole('radio', { name: '10:00 AM' }).check();
     await next.click();
 
+    await expect(stepHeading(page, 3)).toBeFocused();
+    // Earlier steps are buttons in the stepper; later ones are plain text.
+    await expect(stepper.getByRole('button')).toHaveCount(2);
+    await stepper.getByRole('button', { name: /Who and why/ }).click();
+    await expect(stepHeading(page, 1)).toBeFocused();
+    await expect(page.getByRole('textbox', { name: 'Reason for the visit' })).toHaveValue(
+      'Sore throat',
+    );
+    await next.click();
+    await next.click();
     await expect(stepHeading(page, 3)).toBeFocused();
     await page.getByRole('radio', { name: 'Video visit' }).check();
     await next.click();

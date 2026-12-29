@@ -105,6 +105,7 @@
     "book.done.note": "Il est dans votre tableau de bord. Pour le modifier ou l’annuler, appelez la clinique au moins 24 heures avant.",
     "book.done.dashboard": "Aller au tableau de bord",
     "book.stepOf": "Étape {$INTERPOLATION} sur 4",
+    "book.steps": "Étapes de la réservation",
     "book.clinician": "Qui voulez-vous voir?",
     "book.reason": "Motif de la consultation",
     "book.reason.hint": "Quelques mots suffisent, par exemple « mal de gorge depuis une semaine ».",
