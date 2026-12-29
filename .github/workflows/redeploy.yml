@@ -1,0 +1,21 @@
+# Lives on TesseraShowcase's pro-dist branch, next to the built Tessera Pro demos. Each publish
+# from tessera-pro pushes that branch; this asks the site's deploy workflow to run on main, which
+# fetches the branch and assembles the demos into the site.
+name: Redeploy the site
+
+on:
+  push:
+    branches: [pro-dist]
+
+permissions:
+  actions: write
+
+jobs:
+  redeploy:
+    name: Redeploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
