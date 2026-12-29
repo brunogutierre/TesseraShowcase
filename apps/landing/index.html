@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-tes-theme="enterprise" data-tes-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Links from before the bank moved to bank/ (/TesseraShowcase/#/transactions) open the same
+      // bank screen. The hash never reaches the server, so only a script can forward it.
+      if (location.hash.startsWith('#/')) location.replace('bank/' + location.hash);
+      // The saved mode, or the system's, before the first paint: dark never flashes light.
+      try {
+        const saved = localStorage.getItem('showcase.mode');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.tesMode = dark ? 'dark' : 'light';
+      } catch {
+        // Storage blocked: stay light.
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tessera Showcase · Live demos of the Tessera design system</title>
+    <meta
+      name="description"
+      content="Live demo products built only from the published Tessera packages: an accessible design system for Angular and React."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brunogutierre.github.io/TesseraShowcase/" />
+    <meta property="og:title" content="Tessera Showcase" />
+    <meta
+      property="og:description"
+      content="Live demo products built only from the published Tessera packages, for Angular and React."
+    />
+    <meta
+      property="og:image"
+      content="https://brunogutierre.github.io/TesseraShowcase/bank/social-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="Northvale Bank, a demo built with Tessera: the account overview"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Tessera Showcase, home">
+        <svg class="wordmark__tiles" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="0" y="0" width="9" height="9" rx="2" />
+          <rect x="11" y="0" width="9" height="9" rx="2" />
+          <rect x="0" y="11" width="9" height="9" rx="2" />
+          <rect x="11" y="11" width="9" height="9" rx="2" />
+        </svg>
+        Tessera Showcase
+      </a>
+      <nav aria-label="Main">
+        <ul class="site-nav">
+          <li><a href="https://brunogutierre.github.io/Tessera/">Storybook</a></li>
+          <li><a href="https://github.com/brunogutierre/Tessera">GitHub</a></li>
+        </ul>
+      </nav>
+      <button
+        id="mode-toggle"
+        type="button"
+        class="tes-button"
+        data-variant="secondary"
+        data-size="md"
+        aria-pressed="false"
+      >
+        <span class="tes-button__label" data-tes-part="label">Dark mode</span>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__text">
+          <h1 id="hero-title">One markup, a different product each time</h1>
+          <p class="lede">
+            Tessera is an accessible design system for Angular and React. The demos on this site
+            install it from npm like any other team would, so what you see here is what you get.
+          </p>
+        </div>
+
+        <figure class="mosaic-figure">
+          <!-- An illustration: the same card three times, so it is hidden from assistive technology
+               and described by the caption instead. -->
+          <div class="mosaic" inert aria-hidden="true">
+            <div class="mosaic__tile" data-tes-theme="fintech">
+              <p class="mosaic__label">Fintech</p>
+              <div class="tes-card" data-variant="outlined">
+                <div class="tes-card__header" data-tes-part="header"><h3>Savings goal</h3></div>
+                <div class="tes-card__body" data-tes-part="body">
+                  <span class="tes-badge" data-tone="success" data-variant="subtle">On track</span>
+                  <div class="tes-progress" data-tone="primary" data-size="md">
+                    <div class="tes-progress__track" data-tes-part="track">
+                      <div
+                        class="tes-progress__bar"
+                        data-tes-part="bar"
+                        style="inline-size: 68%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tes-card__footer" data-tes-part="footer">
+                  <button class="tes-button" data-variant="primary" data-size="md">
+                    <span class="tes-button__label" data-tes-part="label">Add money</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mosaic__tile" data-tes-theme="care">
+              <p class="mosaic__label">Care</p>
+              <div class="tes-card" data-variant="outlined">
+                <div class="tes-card__header" data-tes-part="header"><h3>Savings goal</h3></div>
+                <div class="tes-card__body" data-tes-part="body">
+                  <span class="tes-badge" data-tone="success" data-variant="subtle">On track</span>
+                  <div class="tes-progress" data-tone="primary" data-size="md">
+                    <div class="tes-progress__track" data-tes-part="track">
+                      <div
+                        class="tes-progress__bar"
+                        data-tes-part="bar"
+                        style="inline-size: 68%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tes-card__footer" data-tes-part="footer">
+                  <button class="tes-button" data-variant="primary" data-size="md">
+                    <span class="tes-button__label" data-tes-part="label">Add money</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mosaic__tile" data-tes-theme="enterprise">
+              <p class="mosaic__label">Enterprise</p>
+              <div class="tes-card" data-variant="outlined">
+                <div class="tes-card__header" data-tes-part="header"><h3>Savings goal</h3></div>
+                <div class="tes-card__body" data-tes-part="body">
+                  <span class="tes-badge" data-tone="success" data-variant="subtle">On track</span>
+                  <div class="tes-progress" data-tone="primary" data-size="md">
+                    <div class="tes-progress__track" data-tes-part="track">
+                      <div
+                        class="tes-progress__bar"
+                        data-tes-part="bar"
+                        style="inline-size: 68%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tes-card__footer" data-tes-part="footer">
+                  <button class="tes-button" data-variant="primary" data-size="md">
+                    <span class="tes-button__label" data-tes-part="label">Add money</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            The same card in the Fintech, Care and Enterprise themes. The HTML is identical; only
+            the <code>data-tes-theme</code> attribute around it changes.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="demos" aria-labelledby="demos-title">
+        <h2 id="demos-title">Demos</h2>
+        <ul class="demo-list">
+          <li class="demo">
+            <div class="demo__head">
+              <h3>Northvale Bank</h3>
+              <span class="tes-badge" data-tone="success" data-variant="subtle">Live</span>
+            </div>
+            <p>
+              A digital bank with an account overview, transactions, transfers and settings. Built
+              in React with the Fintech theme, in light, dark and right-to-left.
+            </p>
+            <a href="bank/" class="tes-button" data-variant="primary" data-size="md">
+              <span class="tes-button__label" data-tes-part="label">Open Northvale Bank</span>
+            </a>
+          </li>
+          <li class="demo">
+            <div class="demo__head">
+              <h3>Lakeshore Family Clinic</h3>
+              <span class="tes-badge" data-tone="info" data-variant="subtle">In progress</span>
+            </div>
+            <p>
+              A patient portal for booking appointments, reading records and messaging the care
+              team. Built in Angular with the Care theme, in English and Canadian French.
+            </p>
+          </li>
+          <li class="demo">
+            <div class="demo__head">
+              <h3>Admin console, full bank and seasonal store</h3>
+              <span class="tes-badge" data-tone="neutral" data-variant="subtle">Planned</span>
+            </div>
+            <p>Larger demo products whose source will come with Tessera Pro.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="install" aria-labelledby="install-title">
+        <h2 id="install-title">Use it in your project</h2>
+        <dl class="install-list">
+          <dt>Angular</dt>
+          <dd><code>npm install @brunogutierre/tessera</code></dd>
+          <dt>React</dt>
+          <dd><code>npm install @brunogutierre/tessera-react</code></dd>
+          <dt>Any stack, CSS only</dt>
+          <dd>
+            <code>npm install @brunogutierre/tessera-styles @brunogutierre/tessera-tokens</code>
+          </dd>
+        </dl>
+        <p>
+          This page takes the CSS-only route: plain HTML with Tessera's classes, no framework and a
+          few lines of script for the dark mode button.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        MIT licensed.
+        <a href="https://github.com/brunogutierre/TesseraShowcase">Source on GitHub</a>. Northvale
+        Bank and Lakeshore Family Clinic are fictional.
+      </p>
+    </footer>
+  </body>
+</html>

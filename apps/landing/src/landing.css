@@ -1,0 +1,235 @@
+/* The landing page: Tessera tokens for every value, so the page follows the light and dark modes. */
+body {
+  margin: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--tes-space-4);
+  inset-block-start: calc(-1 * var(--tes-space-8));
+  padding: var(--tes-space-2) var(--tes-space-3);
+  background: var(--tes-color-surface-raised);
+  border-radius: var(--tes-radius-md);
+  z-index: 1;
+}
+
+.skip-link:focus {
+  inset-block-start: var(--tes-space-2);
+}
+
+/* Links styled as buttons keep the button's colors. */
+a:not(.tes-button) {
+  color: var(--tes-color-primary);
+}
+
+:focus-visible {
+  outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+  outline-offset: 2px;
+}
+
+.site-header,
+main,
+.site-footer {
+  box-sizing: border-box;
+  inline-size: min(100%, 72rem);
+  margin-inline: auto;
+  padding-inline: var(--tes-space-5);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-3) var(--tes-space-6);
+  padding-block: var(--tes-space-4);
+}
+
+a.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tes-space-2);
+  color: var(--tes-color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wordmark__tiles {
+  inline-size: 1.25rem;
+  fill: var(--tes-color-primary);
+}
+
+.site-header nav {
+  margin-inline-start: auto;
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--tes-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The hero: the headline, then the mosaic, the one bold element on the page. */
+.hero {
+  padding-block: calc(var(--tes-space-8) * 1.5) var(--tes-space-8);
+}
+
+.hero__text {
+  max-inline-size: 40rem;
+}
+
+h1 {
+  margin: 0 0 var(--tes-space-5);
+  font-size: clamp(var(--tes-text-2xl), 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-lg);
+  text-wrap: pretty;
+}
+
+.mosaic-figure {
+  margin: var(--tes-space-8) 0 0;
+}
+
+/* Tiles set in grout, like a mosaic: the gap shows the sunken surface between them. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--tes-space-2);
+  padding: var(--tes-space-2);
+  border-radius: var(--tes-radius-lg);
+  background: var(--tes-color-border-strong);
+}
+
+.mosaic__tile {
+  padding: var(--tes-space-5);
+  border-radius: var(--tes-radius-md);
+}
+
+.mosaic__label {
+  margin: 0 0 var(--tes-space-3);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+  font-weight: 600;
+}
+
+.mosaic .tes-card__header h3 {
+  margin: 0;
+  font-size: var(--tes-text-lg);
+}
+
+.mosaic .tes-card__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--tes-space-3);
+}
+
+.mosaic .tes-progress {
+  inline-size: 100%;
+}
+
+.mosaic-figure figcaption {
+  max-inline-size: 40rem;
+  margin-block-start: var(--tes-space-6);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+/* Demos and install: quiet, so the mosaic stays the memorable part. */
+h2 {
+  margin: 0 0 var(--tes-space-5);
+  font-size: var(--tes-text-2xl);
+}
+
+.demos,
+.install {
+  padding-block: var(--tes-space-8);
+  border-block-start: var(--tes-border-width) solid var(--tes-color-border);
+}
+
+.demo-list {
+  display: grid;
+  gap: var(--tes-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--tes-space-2);
+  max-inline-size: 42rem;
+}
+
+.demo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-3);
+}
+
+.demo h3 {
+  margin: 0;
+  font-size: var(--tes-text-xl);
+}
+
+.demo p,
+.install p {
+  margin: 0;
+  max-inline-size: 42rem;
+}
+
+.demo .tes-button {
+  margin-block-start: var(--tes-space-2);
+}
+
+.install-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--tes-space-3) var(--tes-space-6);
+  margin: 0 0 var(--tes-space-5);
+}
+
+.install-list dt {
+  font-weight: 600;
+}
+
+.install-list dd {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-family: var(--tes-font-mono);
+  font-size: 0.9em;
+}
+
+@media (max-width: 36rem) {
+  .install-list {
+    grid-template-columns: 1fr;
+  }
+
+  .install-list dd {
+    margin-block-end: var(--tes-space-2);
+  }
+}
+
+.site-footer {
+  padding-block: var(--tes-space-6) var(--tes-space-8);
+  border-block-start: var(--tes-border-width) solid var(--tes-color-border);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}

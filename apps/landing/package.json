@@ -1,0 +1,19 @@
+{
+  "name": "@tessera-showcase/landing",
+  "private": true,
+  "description": "The showcase landing page: plain HTML with Tessera's CSS and no framework.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@brunogutierre/tessera-styles": "^0.5.0",
+    "@brunogutierre/tessera-tokens": "^0.5.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4"
+  }
+}
