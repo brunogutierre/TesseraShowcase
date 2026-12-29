@@ -55,6 +55,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/messages/thread').then((m) => m.Thread),
   },
   {
+    path: 'accessibility',
+    title: $localize`:@@a11y.title:Accessibility statement` + ` · ${clinic}`,
+    loadComponent: () => import('./pages/accessibility/accessibility').then((m) => m.Accessibility),
+  },
+  {
     path: '**',
     title: $localize`:@@title.notFound:Page not found` + ` · ${clinic}`,
     loadComponent: () => import('./pages/not-found').then((m) => m.NotFound),

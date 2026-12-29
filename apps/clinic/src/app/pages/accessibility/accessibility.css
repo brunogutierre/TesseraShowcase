@@ -1,0 +1,26 @@
+.statement {
+  max-inline-size: 65ch;
+}
+
+h2 {
+  margin-block: var(--tes-space-6) var(--tes-space-2);
+  font-size: var(--tes-text-lg);
+}
+
+ul {
+  padding-inline-start: var(--tes-space-5);
+}
+
+li + li {
+  margin-block-start: var(--tes-space-2);
+}
+
+.statement a {
+  color: var(--tes-color-primary);
+}
+
+.reviewed {
+  margin-block-start: var(--tes-space-8);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}

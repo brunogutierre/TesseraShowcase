@@ -85,7 +85,8 @@ main:focus {
 
 h1 {
   margin: 0 0 var(--tes-space-5);
-  font-size: clamp(var(--tes-text-2xl), 5vw, 3.25rem);
+  /* At least 1.25 times the section headings, even on a phone. */
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -124,9 +125,10 @@ h1 {
   font-weight: 600;
 }
 
-.mosaic .tes-card__header h3 {
+.mosaic .tes-card__header .mosaic__title {
   margin: 0;
   font-size: var(--tes-text-lg);
+  font-weight: var(--tes-weight-semibold);
 }
 
 .mosaic .tes-card__body {
@@ -149,7 +151,7 @@ h1 {
 /* Demos and install: quiet, so the mosaic stays the memorable part. */
 h2 {
   margin: 0 0 var(--tes-space-5);
-  font-size: var(--tes-text-2xl);
+  font-size: var(--tes-text-3xl);
 }
 
 .demos,

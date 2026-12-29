@@ -147,6 +147,26 @@
     "signIn.error.emailEmpty": "Entrez votre adresse courriel.",
     "signIn.error.emailFormat": "Entrez une adresse courriel comme nom@exemple.com.",
     "signIn.error.codeLength": "Entrez les 6 chiffres du code.",
-    "signIn.error.codeWrong": "Ce code n’est pas le bon. Vérifiez-le et réessayez."
+    "signIn.error.codeWrong": "Ce code n’est pas le bon. Vérifiez-le et réessayez.",
+    "shell.accessibility": "Accessibilité",
+    "a11y.title": "Déclaration d’accessibilité",
+    "a11y.lede": "La Clinique familiale Lakeshore veut que tout le monde puisse prendre rendez-vous, consulter son dossier et écrire à son équipe soignante, peu importe l’appareil ou la technologie d’assistance utilisés.",
+    "a11y.target.title": "Notre objectif",
+    "a11y.target.body": "Ce portail vise la conformité aux Règles pour l’accessibilité des contenus Web (WCAG) 2.2, niveau AA.",
+    "a11y.expect.title": "Ce à quoi vous pouvez vous attendre",
+    "a11y.expect.keyboard": "Chaque page fonctionne au clavier seulement, avec un focus visible et un lien pour passer directement au contenu.",
+    "a11y.expect.readers": "Les changements de page sont annoncés : le titre nomme la page, et le focus va à son titre principal.",
+    "a11y.expect.forms": "Les formulaires indiquent le problème à côté du champ et comment le corriger, sans jamais se fier à la couleur seule.",
+    "a11y.expect.reflow": "Sur un téléphone, les pages tiennent dans l’écran sans défilement horizontal; les tableaux larges défilent seuls.",
+    "a11y.expect.display": "Modes clair et sombre, et un aperçu de mise en page de droite à gauche.",
+    "a11y.expect.languages": "Tout le portail en anglais et en français canadien, avec la langue de la page indiquée aux lecteurs d’écran.",
+    "a11y.testing.title": "Comment nous le vérifions",
+    "a11y.testing.body": "Chaque changement est testé avant d’être publié : vérifications automatisées avec axe sur chaque page, dans les deux langues et en modes clair et sombre, sur un écran d’ordinateur et de téléphone; tests de bout en bout de chaque tâche, y compris l’emplacement du focus après chaque changement de page et d’étape; et Lighthouse, qui doit donner 100 en accessibilité.",
+    "a11y.limits.title": "Limites connues",
+    "a11y.limits.calendar": "Le calendrier de réservation permet de choisir un jour de fin de semaine; la liste des heures indique alors qu’il n’y a aucune plage libre ce jour-là.",
+    "a11y.limits.demo": "Ceci est une démo : les réponses et les rendez-vous ne durent que jusqu’au rechargement de la page.",
+    "a11y.contact.title": "Signalez-nous un problème",
+    "a11y.contact.body": "Si quelque chose dans le portail est difficile à utiliser, {$START_LINK}ouvrez un ticket sur GitHub{$CLOSE_LINK} en indiquant la page, ainsi que l’appareil ou la technologie d’assistance utilisés.",
+    "a11y.reviewed": "Dernière révision le {$START_TAG_TIME}{$INTERPOLATION}{$CLOSE_TAG_TIME}."
   }
 }
