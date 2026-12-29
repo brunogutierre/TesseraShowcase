@@ -6,8 +6,12 @@ import { injectText } from './data/text';
 const clinic = $localize`:@@title.clinic:Lakeshore Family Clinic`;
 
 export const routes: Routes = [
-  // Until sign-in exists, the portal opens on the dashboard.
-  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: $localize`:@@title.signIn:Sign in` + ` · ${clinic}`,
+    loadComponent: () => import('./pages/sign-in/sign-in').then((m) => m.SignIn),
+  },
   {
     path: 'dashboard',
     title: $localize`:@@title.dashboard:Dashboard` + ` · ${clinic}`,

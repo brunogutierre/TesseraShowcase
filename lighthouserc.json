@@ -5,6 +5,7 @@
       "startServerReadyPattern": "Local",
       "url": [
         "http://localhost:4174/TesseraShowcase/",
+        "http://localhost:4174/TesseraShowcase/clinic/en/",
         "http://localhost:4174/TesseraShowcase/clinic/en/dashboard/",
         "http://localhost:4174/TesseraShowcase/clinic/fr-CA/dashboard/",
         "http://localhost:4174/TesseraShowcase/clinic/en/book/",

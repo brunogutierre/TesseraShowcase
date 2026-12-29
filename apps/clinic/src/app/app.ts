@@ -15,6 +15,8 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TesButton } from '@brunogutierre/tessera';
 import { filter, map } from 'rxjs';
+import { PATIENT } from './data/clinic';
+import { Session } from './data/session';
 import { Preferences } from './preferences';
 
 /** The other language of the portal, named in itself. */
@@ -33,6 +35,8 @@ const OTHER_LOCALE: Record<string, { code: string; name: string }> = {
 })
 export class App {
   protected readonly prefs = inject(Preferences);
+  protected readonly patient = PATIENT;
+  readonly #session = inject(Session);
   readonly #router = inject(Router);
   readonly #locale = inject(LOCALE_ID);
   readonly #other = OTHER_LOCALE[this.#locale] ?? { code: 'en', name: 'English' };
@@ -53,6 +57,11 @@ export class App {
   protected readonly skipHref = computed(
     () => `${this.#baseHref}${this.#path().slice(1).split('#')[0] ?? ''}#main`,
   );
+
+  protected signOut(): void {
+    this.#session.signOut();
+    void this.#router.navigate(['/']);
+  }
 
   protected skipToContent(event: Event): void {
     event.preventDefault();

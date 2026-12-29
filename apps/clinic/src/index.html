@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      // Saved preferences before the first paint: dark never flashes light, and the right-to-left
-      // preview survives a reload. The mode key is shared with the rest of the showcase.
+      // Saved preferences before the first paint: dark never flashes light, the right-to-left
+      // preview survives a reload, and the masthead shows the demo session's state. The mode key
+      // is shared with the rest of the showcase.
       try {
         const saved = localStorage.getItem('showcase.mode');
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.tesMode = dark ? 'dark' : 'light';
         if (localStorage.getItem('clinic.rtl') === 'true') document.documentElement.dir = 'rtl';
+        if (sessionStorage.getItem('clinic.session')) {
+          document.documentElement.dataset.clinicSession = '';
+        }
       } catch {
         // Storage blocked: stay light and left-to-right.
       }

@@ -7,8 +7,8 @@ const DASHBOARD = `${EN}dashboard`;
 
 test('the clinic address opens the English portal for an English browser', async ({ page }) => {
   await page.goto('/TesseraShowcase/clinic/');
-  await expect(page).toHaveURL(new RegExp(`${EN}dashboard/?$`));
-  await expect(page).toHaveTitle('Dashboard · Lakeshore Family Clinic');
+  await expect(page).toHaveURL(new RegExp(`${EN}$`));
+  await expect(page).toHaveTitle('Sign in · Lakeshore Family Clinic');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
@@ -17,9 +17,9 @@ test.describe('a French browser', () => {
 
   test('is sent to the French portal', async ({ page }) => {
     await page.goto('/TesseraShowcase/clinic/');
-    await expect(page).toHaveURL(new RegExp(`${FR}dashboard/?$`));
+    await expect(page).toHaveURL(new RegExp(`${FR}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bonjour Élise');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connexion à votre portail');
   });
 });
 
@@ -95,7 +95,7 @@ test('an unknown portal address shows the not-found page', async ({ page }) => {
   });
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await page.getByRole('link', { name: 'Go to the home page' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hello, Élise');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign in to your portal');
 });
 
 for (const [name, path] of [
@@ -388,6 +388,59 @@ test.describe('booking', () => {
       await page.getByRole('textbox', { name: 'Reason for the visit' }).fill('Check-up');
       await page.getByRole('button', { name: 'Continue' }).click();
       await page.getByRole('button', { name: 'Wednesday, February 17, 2027' }).click();
+      await expectNoAxeViolations(page);
+    });
+  }
+});
+
+test.describe('sign-in', () => {
+  test('signs in with a one-time code, and the masthead follows the session', async ({ page }) => {
+    await page.goto(EN);
+    const masthead = page.getByRole('banner');
+    await expect(masthead.getByRole('link', { name: 'Sign in' })).toBeVisible();
+    await expect(masthead.getByRole('button', { name: 'Sign out' })).toBeHidden();
+
+    const email = page.getByRole('textbox', { name: 'Email address' });
+    await expect(email).toHaveValue('elise.tremblay@example.com');
+    await email.fill('elise');
+    await page.getByRole('button', { name: 'Send me a code' }).click();
+    await expect(email).toHaveAccessibleDescription(
+      /Enter an email address like name@example\.com\./,
+    );
+    await email.fill('elise.tremblay@example.com');
+    await page.getByRole('button', { name: 'Send me a code' }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Enter your code' })).toBeFocused();
+    await expect(page.getByText('We sent a 6-digit code to e•••@example.com.')).toBeVisible();
+    const code = page.getByRole('textbox', { name: 'One-time code' });
+    await expect(code).toHaveAttribute('autocomplete', 'one-time-code');
+    await code.fill('111111');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+    await expect(code).toHaveAccessibleDescription(/That code is not right\./);
+    await code.fill('246 810');
+    await page.getByRole('main').getByRole('button', { name: 'Sign in' }).click();
+
+    await expect(page).toHaveURL(/dashboard$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Hello, Élise' })).toBeFocused();
+    await expect(masthead).toContainText('Élise Tremblay');
+    await expect(masthead.getByRole('link', { name: 'Sign in' })).toBeHidden();
+
+    await page.reload();
+    await expect(masthead.getByRole('button', { name: 'Sign out' })).toBeVisible();
+    await masthead.getByRole('button', { name: 'Sign out' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Sign in to your portal' }),
+    ).toBeVisible();
+    await expect(masthead.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  });
+
+  for (const mode of ['light', 'dark']) {
+    test(`the sign-in steps have no axe violations in ${mode} mode`, async ({ page }) => {
+      await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+      await page.goto(EN);
+      await expectNoAxeViolations(page);
+      await page.getByRole('button', { name: 'Send me a code' }).click();
+      await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
       await expectNoAxeViolations(page);
     });
   }
