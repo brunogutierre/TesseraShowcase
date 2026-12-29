@@ -57,6 +57,10 @@ h3 {
   gap: var(--tes-space-3);
 }
 
+.next .next__book {
+  margin-block: var(--tes-space-5) 0;
+}
+
 .next__prep {
   margin-block-start: var(--tes-space-4);
   max-inline-size: 65ch;

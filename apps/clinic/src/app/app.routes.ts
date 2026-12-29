@@ -14,6 +14,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
   },
   {
+    path: 'book',
+    title: $localize`:@@book.title:Book an appointment` + ` · ${clinic}`,
+    loadComponent: () => import('./pages/book/book').then((m) => m.Book),
+  },
+  {
     path: 'records',
     title: $localize`:@@title.records:Health record` + ` · ${clinic}`,
     loadComponent: () => import('./pages/records/records').then((m) => m.Records),

@@ -1,0 +1,193 @@
+<h1 i18n="@@book.title">Book an appointment</h1>
+
+@if (booked(); as booked) {
+  <h2 #stepHeading tabindex="-1" class="step-title" i18n="@@book.done.title">
+    Your appointment is booked
+  </h2>
+  <tes-alert tone="success" class="done">
+    <p class="done__when">
+      <time [attr.datetime]="booked.start"
+        >{{ text.day(booked.start) }}, {{ text.time(booked.start) }}</time
+      >
+    </p>
+    <p>
+      {{ clinicians[booked.clinicianId].name }}, {{ text.t(clinicians[booked.clinicianId].role) }} ·
+      {{ modeLabels[booked.mode] }}
+    </p>
+    <p i18n="@@book.done.note">
+      It is on your dashboard. To change or cancel it, call the clinic at least 24 hours before.
+    </p>
+  </tes-alert>
+  <p>
+    <a tes-button variant="primary" routerLink="/dashboard" i18n="@@book.done.dashboard"
+      >Go to the dashboard</a
+    >
+  </p>
+} @else {
+  <h2 #stepHeading tabindex="-1" class="step-title">
+    <span class="step-title__count" i18n="@@book.stepOf">Step {{ step() }} of 4</span>
+    {{ stepTitles[step()] }}
+  </h2>
+
+  <form class="step" novalidate (submit)="next($event)">
+    @switch (step()) {
+      @case (1) {
+        <fieldset
+          tes-fieldset
+          legend="Who do you want to see?"
+          i18n-legend="@@book.clinician"
+          [error]="errors()['clinician'] ?? null"
+        >
+          @for (clinician of team; track clinician.id) {
+            <label tes-choice>
+              <input
+                type="radio"
+                tes-radio
+                name="clinician"
+                [value]="clinician.id"
+                [checked]="clinicianId() === clinician.id"
+                (change)="chooseClinician(clinician.id)"
+              />
+              {{ clinician.name }}, {{ text.t(clinician.role) }}
+            </label>
+          }
+        </fieldset>
+        <tes-form-field
+          label="Reason for the visit"
+          i18n-label="@@book.reason"
+          hint="A few words are enough, for example “sore throat for a week”."
+          i18n-hint="@@book.reason.hint"
+          [error]="errors()['reason'] ?? null"
+        >
+          <input
+            tes-input
+            required
+            maxlength="120"
+            [value]="reason()"
+            (input)="editReason($event)"
+          />
+        </tes-form-field>
+      }
+      @case (2) {
+        <fieldset
+          tes-fieldset
+          legend="Day"
+          i18n-legend="@@book.day"
+          hint="Weekdays in the next four weeks."
+          i18n-hint="@@book.day.hint"
+          [error]="errors()['day'] ?? null"
+        >
+          <tes-calendar
+            [value]="day()"
+            (valueChange)="chooseDay($event)"
+            [min]="firstDay"
+            [max]="lastDay"
+            [today]="today"
+          />
+        </fieldset>
+        @if (day(); as day) {
+          <fieldset
+            tes-fieldset
+            orientation="horizontal"
+            legend="Time on {{ text.day(day) }}"
+            i18n-legend="@@book.time"
+            [error]="errors()['time'] ?? null"
+          >
+            @for (slot of slots(); track slot) {
+              <label tes-choice>
+                <input
+                  type="radio"
+                  tes-radio
+                  name="time"
+                  [value]="slot"
+                  [checked]="start() === slot"
+                  (change)="chooseStart(slot)"
+                />
+                {{ text.time(slot) }}
+              </label>
+            } @empty {
+              <p class="no-slots" i18n="@@book.time.none">
+                No free times that day. Choose another weekday.
+              </p>
+            }
+          </fieldset>
+        }
+      }
+      @case (3) {
+        <fieldset
+          tes-fieldset
+          legend="How will you meet?"
+          i18n-legend="@@book.mode"
+          [error]="errors()['mode'] ?? null"
+        >
+          @for (option of modes; track option) {
+            <label tes-choice>
+              <input
+                type="radio"
+                tes-radio
+                name="mode"
+                [value]="option"
+                [checked]="mode() === option"
+                (change)="chooseMode(option)"
+              />
+              {{ modeLabels[option] }}
+            </label>
+          }
+        </fieldset>
+      }
+      @case (4) {
+        <dl class="review">
+          <div>
+            <dt i18n="@@book.review.who">With</dt>
+            <dd>{{ clinicians[clinicianId()!].name }}</dd>
+            <dd>
+              <button type="button" class="change" (click)="goTo(1)" i18n="@@book.review.changeWho">
+                Change who and why
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@book.review.why">Reason</dt>
+            <dd>{{ reason() }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@book.review.when">When</dt>
+            <dd>{{ text.day(start()!) }}, {{ text.time(start()!) }}</dd>
+            <dd>
+              <button
+                type="button"
+                class="change"
+                (click)="goTo(2)"
+                i18n="@@book.review.changeWhen"
+              >
+                Change day and time
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@book.review.how">How</dt>
+            <dd>{{ modeLabels[mode()!] }}</dd>
+            <dd>
+              <button type="button" class="change" (click)="goTo(3)" i18n="@@book.review.changeHow">
+                Change how you will meet
+              </button>
+            </dd>
+          </div>
+        </dl>
+      }
+    }
+
+    <div class="actions">
+      @if (step() > 1) {
+        <button tes-button type="button" (click)="back()" i18n="@@book.back">Back</button>
+      }
+      <button tes-button variant="primary" type="submit">
+        @if (step() < 4) {
+          <ng-container i18n="@@book.continue">Continue</ng-container>
+        } @else {
+          <ng-container i18n="@@book.confirm">Book the appointment</ng-container>
+        }
+      </button>
+    </div>
+  </form>
+}

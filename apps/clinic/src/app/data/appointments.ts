@@ -1,4 +1,4 @@
-import { type ClinicianId, TODAY } from './clinic';
+import type { ClinicianId } from './clinic';
 import type { Localized } from './text';
 
 export type VisitMode = 'in-person' | 'video' | 'phone';
@@ -65,10 +65,3 @@ export const APPOINTMENTS: readonly Appointment[] = [
     mode: 'video',
   },
 ];
-
-/** Appointments after the demo's "now", soonest first. */
-export function upcomingAppointments(): Appointment[] {
-  return APPOINTMENTS.filter((appointment) => appointment.start > TODAY).sort((a, b) =>
-    a.start.localeCompare(b.start),
-  );
-}
