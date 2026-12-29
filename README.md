@@ -39,8 +39,10 @@ A patient portal for a fictional clinic, built with
 [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) for Angular in the
 Care theme, in English and Canadian French. It is open source (MIT) and is being built one screen
 at a time: sign-in, dashboard, appointment booking, records and messages. Today it has the shell
-(language link, dark mode, right-to-left preview, skip link) and the dashboard: the next
-appointment and how to prepare, unread messages, new results and the care team.
+(navigation, language link, dark mode, right-to-left preview, skip link), the dashboard (the next
+appointment and how to prepare, unread messages, new results, the care team) and the health
+record (a filtered list, and one prerendered page per record with lab values against their normal
+range).
 
 ## Stack
 
@@ -134,6 +136,11 @@ src/
   records hold `{ en, 'fr-CA' }` objects, so each record stays one readable unit and a missing
   translation is a type error. Dates are formatted in the clinic's time zone, so the prerendered
   HTML and every browser show the same day.
+- **A route change behaves like a page load in the clinic too**: the title names the page (or the
+  record), and focus moves to the new page's heading.
+- **Tessera's components share one initial chunk.** The package is one module, and the shell
+  imports from it, so every component a page uses loads up front (about 100 KB compressed in
+  total); pages themselves stay lazy.
 - **The preview behaves like GitHub Pages** (`vite.config.ts`): a folder address without its
   trailing slash gets a 301, and an unknown address is a 404, so deep links are tested as visitors
   get them.

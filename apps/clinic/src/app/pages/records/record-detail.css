@@ -1,0 +1,45 @@
+tes-breadcrumbs {
+  display: block;
+  margin-block-end: var(--tes-space-4);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tes-space-4) var(--tes-space-8);
+  margin-block: var(--tes-space-4) var(--tes-space-6);
+}
+
+.facts dt {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-text-sm);
+}
+
+.facts dd {
+  margin: var(--tes-space-1) 0 0;
+  font-weight: var(--tes-weight-medium);
+}
+
+h2 {
+  margin-block: 0 var(--tes-space-2);
+  font-size: var(--tes-text-lg);
+}
+
+.summary {
+  margin-block: 0 var(--tes-space-6);
+  max-inline-size: 65ch;
+}
+
+/* A wide table scrolls on its own on a phone instead of widening the page. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+caption {
+  text-align: start;
+  font-weight: var(--tes-weight-semibold);
+}
+
+td[data-type='number'] {
+  white-space: nowrap;
+}

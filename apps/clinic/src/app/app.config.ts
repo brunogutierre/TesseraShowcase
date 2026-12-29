@@ -4,7 +4,7 @@ import {
   withEventReplay,
   withI18nSupport,
 } from '@angular/platform-browser';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideTessera } from '@brunogutierre/tessera';
 import { routes } from './app.routes';
 import { tesseraLabels } from './labels';
@@ -12,7 +12,11 @@ import { tesseraLabels } from './labels';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+    ),
     // withI18nSupport: without it, every component with i18n text skips hydration and is drawn
     // again from scratch, which here was the whole app.
     provideClientHydration(withEventReplay(), withI18nSupport()),

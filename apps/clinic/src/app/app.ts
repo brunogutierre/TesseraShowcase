@@ -1,16 +1,18 @@
 import { Dir } from '@angular/cdk/bidi';
 import { PlatformLocation } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   type ElementRef,
   inject,
+  Injector,
   LOCALE_ID,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TesButton } from '@brunogutierre/tessera';
 import { filter, map } from 'rxjs';
 import { Preferences } from './preferences';
@@ -24,7 +26,7 @@ const OTHER_LOCALE: Record<string, { code: string; name: string }> = {
 /** The page shell: masthead with the display controls, the routed page, and the demo footer. */
 @Component({
   selector: 'app-root',
-  imports: [Dir, RouterLink, RouterOutlet, TesButton],
+  imports: [Dir, RouterLink, RouterLinkActive, RouterOutlet, TesButton],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +57,33 @@ export class App {
   protected skipToContent(event: Event): void {
     event.preventDefault();
     this.main().nativeElement.focus();
+  }
+
+  constructor() {
+    // After an in-app navigation, focus goes to the new page's heading, as on a page load: screen
+    // readers announce the new page and the next Tab starts from the top of its content.
+    const injector = inject(Injector);
+    let initial = true;
+    this.#router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        if (initial) {
+          initial = false;
+          return;
+        }
+        afterNextRender(
+          () => {
+            const heading = this.main().nativeElement.querySelector('h1');
+            if (!heading) return;
+            heading.tabIndex = -1;
+            heading.focus();
+          },
+          { injector },
+        );
+      });
   }
 
   /** The showcase landing page, one level above the clinic. */

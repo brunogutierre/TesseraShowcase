@@ -31,6 +31,8 @@ export function injectText() {
     day: (iso: string): string => format(iso, { weekday: 'long', month: 'long', day: 'numeric' }),
     /** "Feb 18, 2027" */
     date: (iso: string): string => format(iso, { dateStyle: 'medium' }),
+    /** "6.2" or "6,2" */
+    number: (value: number): string => new Intl.NumberFormat(locale).format(value),
     /** "2:30 PM" or "14 h 30" */
     time: (iso: string): string => format(iso, { timeStyle: 'short' }),
   };
