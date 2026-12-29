@@ -164,13 +164,25 @@ test.describe('the health record', () => {
     const list = page.getByRole('main').getByRole('list');
     await expect(list.getByRole('listitem')).toHaveCount(5);
     await expect(page.getByRole('status')).toHaveText('5 records');
-    await page.getByRole('checkbox', { name: 'Lab result' }).uncheck();
+    const filter = page.getByRole('grid', { name: 'Show' });
+    const lab = filter.getByRole('row', { name: 'Lab result' });
+    await expect(lab).toHaveAttribute('aria-selected', 'true');
+    await lab.click();
+    await expect(lab).toHaveAttribute('aria-selected', 'false');
     await expect(list.getByRole('listitem')).toHaveCount(3);
     await expect(page.getByRole('status')).toHaveText('3 records');
+
+    // One tab stop; the arrow keys move between kinds and Space shows or hides one.
+    await expect(lab).toBeFocused();
     for (const kind of ['Imaging', 'Immunization', 'Visit note']) {
-      await page.getByRole('checkbox', { name: kind }).uncheck();
+      await page.keyboard.press('ArrowRight');
+      await expect(filter.getByRole('row', { name: kind })).toBeFocused();
+      await page.keyboard.press('Space');
     }
     await expect(page.getByRole('status')).toHaveText('No records match the filter');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('status')).toHaveText('2 records');
   });
 
   test('opens a lab result with its values, and focus lands on its heading', async ({ page }) => {
