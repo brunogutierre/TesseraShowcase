@@ -1,0 +1,102 @@
+import { expect, expectNoAxeViolations, test } from './fixtures';
+
+const EN = '/TesseraShowcase/clinic/en/';
+const FR = '/TesseraShowcase/clinic/fr-CA/';
+
+test('the clinic address opens the English portal for an English browser', async ({ page }) => {
+  await page.goto('/TesseraShowcase/clinic/');
+  await expect(page).toHaveURL(new RegExp(`${EN}$`));
+  await expect(page).toHaveTitle('Home · Lakeshore Family Clinic');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test.describe('a French browser', () => {
+  test.use({ locale: 'fr-CA' });
+
+  test('is sent to the French portal', async ({ page }) => {
+    await page.goto('/TesseraShowcase/clinic/');
+    await expect(page).toHaveURL(new RegExp(`${FR}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vos soins, au même endroit');
+  });
+});
+
+test('the page is prerendered: its content is in the HTML before any script runs', async ({
+  request,
+}) => {
+  const html = await (await request.get(EN)).text();
+  expect(html).toContain('Your care, in one place');
+  expect(html).toContain('<base href="/TesseraShowcase/clinic/en/">');
+});
+
+test('the language link opens the same page in the other language', async ({ page }) => {
+  await page.goto(EN);
+  const french = page.getByRole('link', { name: 'Français' });
+  await expect(french).toHaveAttribute('hreflang', 'fr-CA');
+  await french.click();
+  await expect(page).toHaveURL(new RegExp(`${FR}$`));
+  await expect(page).toHaveTitle('Accueil · Clinique familiale Lakeshore');
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(new RegExp(`${EN}$`));
+});
+
+test('dark mode is shared with the rest of the showcase', async ({ page }) => {
+  await page.goto(EN);
+  await page.getByRole('button', { name: 'Dark mode' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-tes-mode', 'dark');
+  await page.goto('/TesseraShowcase/');
+  await expect(page.locator('html')).toHaveAttribute('data-tes-mode', 'dark');
+});
+
+test('the right-to-left preview flips the page and survives a reload', async ({ page }) => {
+  await page.goto(EN);
+  const toggle = page.getByRole('button', { name: 'Right to left' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the skip link moves focus to the page content', async ({ page }) => {
+  await page.goto(EN);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+});
+
+test('an unknown portal address shows the not-found page', async ({ page }) => {
+  await page.goto(EN);
+  await page.evaluate(() => {
+    history.pushState(null, '', 'no-such-page');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await page.getByRole('link', { name: 'Go to the home page' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your care, in one place');
+});
+
+for (const [name, path] of [
+  ['English', EN],
+  ['French', FR],
+] as const) {
+  for (const mode of ['light', 'dark']) {
+    test(`the ${name} home page has no axe violations in ${mode} mode`, async ({ page }) => {
+      await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
+      await expectNoAxeViolations(page);
+    });
+  }
+}
+
+test('the portal does not scroll sideways', async ({ page }) => {
+  await page.goto(EN);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});

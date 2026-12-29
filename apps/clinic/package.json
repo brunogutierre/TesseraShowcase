@@ -1,0 +1,35 @@
+{
+  "name": "@tessera-showcase/clinic",
+  "private": true,
+  "description": "Lakeshore Family Clinic: a fictional patient portal built with Tessera for Angular.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve",
+    "dev:fr": "ng serve --configuration development-fr",
+    "build": "ng build",
+    "i18n:extract": "ng extract-i18n --format json --output-path src/locale"
+  },
+  "dependencies": {
+    "@angular/aria": "^22.3.0",
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/localize": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@brunogutierre/tessera": "^0.5.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.2"
+  }
+}
