@@ -35,5 +35,9 @@ export function tesseraLabels(): TesLabels {
     },
     increase: $localize`:@@tes.increase:increase`,
     decrease: $localize`:@@tes.decrease:decrease`,
+    steps: $localize`:@@tes.steps:Steps`,
+    stepComplete: $localize`:@@tes.stepComplete:completed`,
+    stepInvalid: $localize`:@@tes.stepInvalid:has errors`,
+    noTags: $localize`:@@tes.noTags:No tags`,
   };
 }
