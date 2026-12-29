@@ -3,26 +3,14 @@
   Results, immunizations and visit notes from Lakeshore Family Clinic, newest first.
 </p>
 
-<fieldset
-  tes-fieldset
+<tes-tag-group
   class="filter"
-  legend="Show"
-  i18n-legend="@@records.filter"
-  orientation="horizontal"
->
-  @for (kind of kinds; track kind) {
-    <label tes-choice>
-      <input
-        #box
-        type="checkbox"
-        tes-checkbox
-        [checked]="shown().has(kind)"
-        (change)="toggle(kind, $event)"
-      />
-      {{ kindLabels[kind] }}
-    </label>
-  }
-</fieldset>
+  label="Show"
+  i18n-label="@@records.filter"
+  selectionMode="multiple"
+  [items]="filters"
+  [(selected)]="shown"
+/>
 
 <p class="count" role="status">
   <ng-container i18n="@@records.count">{records().length, plural,
