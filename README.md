@@ -39,7 +39,8 @@ A patient portal for a fictional clinic, built with
 [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) for Angular in the
 Care theme, in English and Canadian French. It is open source (MIT) and is being built one screen
 at a time: sign-in, dashboard, appointment booking, records and messages. Today it has the shell
-(language link, dark mode, right-to-left preview, skip link) and a home page.
+(language link, dark mode, right-to-left preview, skip link) and the dashboard: the next
+appointment and how to prepare, unread messages, new results and the care team.
 
 ## Stack
 
@@ -84,6 +85,7 @@ src/
   app/app.ts            shell: skip link, masthead, language link, display toggles, footer
   app/preferences.ts    dark mode (shared with the whole showcase) and the right-to-left preview
   app/labels.ts         Tessera's built-in strings as $localize messages
+  app/data/             typed fixtures: patient, care team, appointments, records, messages
   app/pages/            one standalone component per route, loaded lazily
   locale/               messages.fr-CA.json, the Canadian French translation
 ```
@@ -128,6 +130,13 @@ src/
   carries `hreflang` and `lang` and opens the same path in the other build.
 - **The right-to-left preview** sets `dir` on `<html>` for CSS and wraps the app in the CDK `dir`
   directive, so components that read the direction (arrow keys in grids and menus) follow it too.
+- **Fixture text carries both languages.** Interface strings are `$localize` messages; fixture
+  records hold `{ en, 'fr-CA' }` objects, so each record stays one readable unit and a missing
+  translation is a type error. Dates are formatted in the clinic's time zone, so the prerendered
+  HTML and every browser show the same day.
+- **The preview behaves like GitHub Pages** (`vite.config.ts`): a folder address without its
+  trailing slash gets a 301, and an unknown address is a 404, so deep links are tested as visitors
+  get them.
 - **Tests against the production build** on a desktop and a phone viewport. Every test also fails
   on a console error, and axe checks WCAG 2.2 AA on every page in light, dark and right-to-left.
 - **Lighthouse budgets in CI.** Every pull request runs Lighthouse three times per page on the

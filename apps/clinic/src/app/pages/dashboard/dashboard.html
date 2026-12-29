@@ -1,0 +1,110 @@
+<h1 i18n="@@dashboard.greeting">Hello, {{ patient.givenName }}</h1>
+<p class="lede">
+  <time [attr.datetime]="today">{{ text.day(today) }}</time>
+</p>
+
+@if (newResults.length) {
+<tes-alert
+  class="notice"
+  tone="info"
+  heading="New results in your record"
+  i18n-heading="@@dashboard.newResults.heading"
+>
+  <ng-container i18n="@@dashboard.newResults.body"
+    >{newResults.length, plural, =1 {One result from {{ text.date(newResults[0]!.date) }} is ready.}
+    other {{{ newResults.length }} results from {{ text.date(newResults[0]!.date) }} are
+    ready.}}</ng-container
+  >
+</tes-alert>
+}
+
+<div class="dashboard">
+  <section tes-card variant="elevated" class="next" aria-labelledby="next-title">
+    <h2 id="next-title" i18n="@@dashboard.next.title">Next appointment</h2>
+    @if (next) {
+    <p class="next__when">
+      <time [attr.datetime]="next.start"
+        >{{ text.day(next.start) }}, {{ text.time(next.start) }}</time
+      >
+    </p>
+    <p class="next__what">{{ text.t(next.reason) }}</p>
+    <p class="next__who">
+      {{ clinicians[next.clinicianId].name }}, {{ text.t(clinicians[next.clinicianId].role) }}
+    </p>
+    <p class="next__meta">
+      <tes-badge tone="primary">{{ modeLabels[next.mode] }}</tes-badge>
+      <span i18n="@@dashboard.next.minutes">{{ next.minutes }} minutes</span>
+    </p>
+    @if (next.preparation) {
+    <p class="next__prep">
+      <strong i18n="@@dashboard.next.prepare">Before you come:</strong>
+      {{ text.t(next.preparation) }}
+    </p>
+    } @if (later.length) {
+    <h3 i18n="@@dashboard.later">After that</h3>
+    <ul class="plain-list">
+      @for (appointment of later; track appointment.id) {
+      <li>
+        <time [attr.datetime]="appointment.start">{{ text.day(appointment.start) }}</time>: {{
+        text.t(appointment.reason) }}
+      </li>
+      }
+    </ul>
+    } } @else {
+    <p i18n="@@dashboard.next.none">You have no upcoming appointments.</p>
+    }
+  </section>
+
+  <section tes-card class="messages" aria-labelledby="messages-title">
+    <h2 id="messages-title" class="card-title">
+      <span i18n="@@dashboard.messages.title">Messages</span>
+      <tes-badge tone="info" i18n="@@dashboard.messages.unread"
+        >{unread.length, plural, =0 {No unread} other {{{ unread.length }} unread}}</tes-badge
+      >
+    </h2>
+    <ul class="plain-list rows">
+      @for (thread of unread; track thread.id) {
+      <li>
+        <span class="rows__main">{{ text.t(thread.subject) }}</span>
+        <span class="rows__sub">
+          {{ clinicians[thread.clinicianId].name }} ·
+          <time [attr.datetime]="thread.date">{{ text.date(thread.date) }}</time>
+        </span>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section tes-card class="results" aria-labelledby="results-title">
+    <h2 id="results-title" i18n="@@dashboard.results.title">Latest results</h2>
+    <ul class="plain-list rows">
+      @for (record of newResults; track record.id) {
+      <li>
+        <span class="rows__main">
+          {{ text.t(record.title) }} @if (record.flag) {
+          <tes-badge [tone]="record.flag === 'normal' ? 'success' : 'warning'"
+            >{{ flagLabels[record.flag] }}</tes-badge
+          >
+          }
+        </span>
+        <span class="rows__sub">{{ text.t(record.summary) }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section tes-card class="team" aria-labelledby="team-title">
+    <h2 id="team-title" i18n="@@dashboard.team.title">Your care team</h2>
+    <ul class="plain-list rows">
+      @for (clinician of team; track clinician.id) {
+      <li class="person">
+        <tes-avatar [name]="clinician.name" decorative />
+        <span>
+          <span class="rows__main">{{ clinician.name }}</span>
+          <span class="rows__sub">{{ text.t(clinician.role) }}</span>
+        </span>
+      </li>
+      }
+    </ul>
+  </section>
+</div>

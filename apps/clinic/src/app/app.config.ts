@@ -1,5 +1,9 @@
 import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withEventReplay,
+  withI18nSupport,
+} from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideTessera } from '@brunogutierre/tessera';
 import { routes } from './app.routes';
@@ -9,7 +13,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
-    provideClientHydration(withEventReplay()),
+    // withI18nSupport: without it, every component with i18n text skips hydration and is drawn
+    // again from scratch, which here was the whole app.
+    provideClientHydration(withEventReplay(), withI18nSupport()),
     // Theme and mode come from <html>, set before the first paint by the script in index.html.
     provideTessera({ labels: tesseraLabels() }),
   ],

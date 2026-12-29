@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["e2e", "playwright.config.ts", "scripts"]
+  "include": ["e2e", "playwright.config.ts", "scripts", "vite.config.ts"]
 }
