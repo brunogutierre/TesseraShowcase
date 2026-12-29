@@ -37,16 +37,7 @@
     </tes-alert>
     <form class="form" novalidate (submit)="verify($event)">
       <tes-form-field label="One-time code" i18n-label="@@signIn.code" [error]="error()">
-        <input
-          tes-input
-          class="code"
-          inputmode="numeric"
-          autocomplete="one-time-code"
-          maxlength="12"
-          required
-          [value]="code()"
-          (input)="editCode($event)"
-        />
+        <tes-pin-input required [(value)]="code" (valueChange)="error.set(null)" />
       </tes-form-field>
       <div class="actions">
         <button tes-button variant="primary" type="submit" i18n="@@signIn.verify">Sign in</button>

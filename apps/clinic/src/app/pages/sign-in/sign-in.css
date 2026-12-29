@@ -21,12 +21,6 @@ h1:focus {
   justify-self: stretch;
 }
 
-.code {
-  font-family: var(--tes-font-mono);
-  font-size: var(--tes-text-xl);
-  letter-spacing: 0.3em;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
