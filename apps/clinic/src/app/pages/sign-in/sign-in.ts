@@ -9,19 +9,20 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { TesAlert, TesButton, TesFormField, TesInput } from '@brunogutierre/tessera';
+import { TesAlert, TesButton, TesFormField, TesInput, TesPinInput } from '@brunogutierre/tessera';
 import { PATIENT } from '../../data/clinic';
 import { DEMO_CODE, Session } from '../../data/session';
 
 const DEMO_EMAIL = 'elise.tremblay@example.com';
 
 /**
- * Sign-in in two steps, email then a one-time code. The code field is a plain input with
- * autocomplete="one-time-code" until Tessera's PIN input is released.
+ * Sign-in in two steps, email then a one-time code. The code goes in Tessera's PIN input: one
+ * real input under the boxes, so paste and SMS autofill work, and it drops what is not a digit.
+ * Filling the last box does not submit: the person confirms with the button (WCAG 3.2.2).
  */
 @Component({
   selector: 'app-sign-in',
-  imports: [TesAlert, TesButton, TesFormField, TesInput],
+  imports: [TesAlert, TesButton, TesFormField, TesInput, TesPinInput],
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,11 +51,6 @@ export class SignIn {
     this.error.set(null);
   }
 
-  protected editCode(event: Event): void {
-    this.code.set((event.target as HTMLInputElement).value);
-    this.error.set(null);
-  }
-
   protected sendCode(event: Event): void {
     event.preventDefault();
     const email = this.email().trim();
@@ -72,8 +68,7 @@ export class SignIn {
 
   protected verify(event: Event): void {
     event.preventDefault();
-    // People paste codes with spaces or dashes ("246 810"): only the digits count.
-    const code = this.code().replace(/\D/g, '');
+    const code = this.code();
     if (code.length !== DEMO_CODE.length) {
       this.error.set($localize`:@@signIn.error.codeLength:Enter the 6 digits of the code.`);
     } else if (code !== DEMO_CODE) {
