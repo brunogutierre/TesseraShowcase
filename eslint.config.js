@@ -8,7 +8,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import angular from 'angular-eslint';
 
 export default defineConfig([
-  { ignores: ['**/dist/**', '**/.angular/**'] },
+  { ignores: ['**/dist/**', '**/.angular/**', 'pro-dist/**'] },
   {
     files: ['**/*.{ts,tsx}'],
     ignores: ['apps/clinic/**'],

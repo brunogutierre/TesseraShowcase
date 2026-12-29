@@ -30,6 +30,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The built Tessera Pro demos (private source), when the pro-dist branch exists.
+      - run: npm run fetch:pro
       - run: npm run build
       # The artifact root is served at /TesseraShowcase/.
       - uses: actions/upload-pages-artifact@v5
