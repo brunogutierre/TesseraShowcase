@@ -1,13 +1,13 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npx vite preview --port 4174 --strictPort",
+      "startServerCommand": "npm run preview -- --port 4174 --strictPort",
       "startServerReadyPattern": "Local",
       "url": [
-        "http://localhost:4174/TesseraShowcase/#/",
-        "http://localhost:4174/TesseraShowcase/#/transactions",
-        "http://localhost:4174/TesseraShowcase/#/transfer",
-        "http://localhost:4174/TesseraShowcase/#/settings"
+        "http://localhost:4174/TesseraShowcase/bank/#/",
+        "http://localhost:4174/TesseraShowcase/bank/#/transactions",
+        "http://localhost:4174/TesseraShowcase/bank/#/transfer",
+        "http://localhost:4174/TesseraShowcase/bank/#/settings"
       ],
       "numberOfRuns": 3,
       "settings": { "chromeFlags": "--no-sandbox --headless=new" }

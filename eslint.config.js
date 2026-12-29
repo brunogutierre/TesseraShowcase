@@ -7,7 +7,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 
 export default defineConfig([
-  { ignores: ['dist/**'] },
+  { ignores: ['**/dist/**'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
