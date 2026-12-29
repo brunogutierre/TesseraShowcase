@@ -69,6 +69,7 @@ apps/
   bank/                 Northvale Bank (React), an npm workspace with its own Vite build
   clinic/               Lakeshore Family Clinic (Angular), prerendered once per language
 scripts/assemble.mjs    copies each app's build into one Pages artifact (dist/bank/, …)
+scripts/fetch-pro-dist.mjs  fetches the built Tessera Pro demos (pro-dist branch) into pro-dist/
 e2e/                    Playwright specs: flows, navigation, axe in light, dark and RTL
 ```
 
@@ -158,6 +159,12 @@ src/
 - **Tests against the production build** on a desktop and a phone viewport. Every test also fails
   on a console error, and axe checks WCAG 2.2 AA on every page: the bank in light, dark and
   right-to-left, the clinic in both languages and both modes, plus each booking and sign-in step.
+- **Tessera Pro demos arrive as a build, not as source.** Their code is a commercial product kept
+  in a private repository. Its CI publishes only the built output (minified, no source maps) as a
+  single commit on this repository's `pro-dist` branch; `npm run fetch:pro` takes that branch's
+  folders and `assemble.mjs` copies them into the site (`dist/admin/`). Without the branch the
+  site still builds, and the Pro smoke tests skip. Rejected: pushing the build to `main` (it is
+  protected and would fill the history with generated files) and a second Pages site.
 - **Lighthouse budgets in CI.** Every pull request runs Lighthouse three times per page on the
   production build and fails if the median drops below 90 for performance, 100 for accessibility,
   95 for best practices or 90 for SEO, if LCP passes 2.5 s, CLS 0.1 or TBT 300 ms, or if the page
@@ -170,6 +177,7 @@ npm install
 npm run dev        # the bank at http://localhost:5173/TesseraShowcase/bank/
 npm run dev -w @tessera-showcase/clinic     # the clinic in English, http://localhost:4200/TesseraShowcase/clinic/
 npm run dev:fr -w @tessera-showcase/clinic  # the clinic in French
+npm run fetch:pro  # optional: the built Tessera Pro demos, into pro-dist/ (not committed)
 npm run build      # type-check, build every app and assemble them into dist/
 npm run preview    # serve dist/ at http://localhost:4173/TesseraShowcase/
 npm run lint

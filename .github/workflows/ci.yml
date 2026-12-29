@@ -26,6 +26,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The built Tessera Pro demos (private source), when the pro-dist branch exists.
+      - run: npm run fetch:pro
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
@@ -43,6 +45,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The built Tessera Pro demos (private source), when the pro-dist branch exists.
+      - run: npm run fetch:pro
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
       - if: failure()
@@ -65,6 +69,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The built Tessera Pro demos (private source), when the pro-dist branch exists.
+      - run: npm run fetch:pro
       - run: npm run build
       # The runner image ships Google Chrome, which Lighthouse finds on its own.
       - run: npm run lighthouse
