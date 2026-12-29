@@ -7,7 +7,8 @@ design system packages, exactly as a customer would use them.
 card in three themes and links to each demo. Northvale Bank is at
 [`/bank/`](https://brunogutierre.github.io/TesseraShowcase/bank/), and the Lakeshore Family Clinic
 portal, still being built, at
-[`/clinic/`](https://brunogutierre.github.io/TesseraShowcase/clinic/).
+[`/clinic/`](https://brunogutierre.github.io/TesseraShowcase/clinic/). The Tessera Pro admin
+console, Kestrel Admin, is at [`/admin/`](https://brunogutierre.github.io/TesseraShowcase/admin/).
 
 ![Northvale Bank overview: this month's money in and out, three account cards with progress bars, spending by category and recent activity](docs/overview.png)
 
@@ -50,6 +51,26 @@ the browser.
 
 Every page has the shell: navigation, the language link, dark mode, the right-to-left preview and
 a skip link.
+
+## Kestrel Admin (Tessera Pro)
+
+An admin console for a fictional company, built with
+[`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) for Angular in the
+Enterprise theme, in English and Canadian French. It is a commercial Tessera Pro demo: its source
+is private, and this repository only receives its build (see Decisions). It runs on fixture data
+with no backend.
+
+| Page         | What it shows                                                                         |
+| ------------ | ------------------------------------------------------------------------------------- |
+| Sign-in      | A password, then a two-step code (the demo shows both); a forgot-password form        |
+| Dashboard    | Seats used, admins without two-step verification, recent activity                     |
+| Users        | Search, filters, sorting and pages; bulk actions with undo; invitations; role changes |
+| User details | Profile form with an error summary, access and activity tabs                          |
+| Roles        | A permissions matrix per role, with unsaved-change counts                             |
+| Settings     | Organization, security, notifications and appearance (theme and mode)                 |
+| API keys     | Create a key (the secret is shown once), revoke with a confirmation                   |
+| Billing      | Plan and seats, the next invoice with GST and QST, invoice history as CSV             |
+| Audit log    | Search, action and period filters; export as CSV                                      |
 
 ## Stack
 
