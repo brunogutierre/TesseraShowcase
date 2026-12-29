@@ -24,8 +24,17 @@
     >
   </p>
 } @else {
+  <tes-stepper
+    class="stepper"
+    label="Booking steps"
+    i18n-label="@@book.steps"
+    [steps]="steps()"
+    [current]="step() - 1"
+    navigable
+    (stepSelected)="goTo(stepAt($event))"
+  />
   <h2 #stepHeading tabindex="-1" class="step-title">
-    <span class="step-title__count" i18n="@@book.stepOf">Step {{ step() }} of 4</span>
+    <span class="tes-visually-hidden" i18n="@@book.stepOf">Step {{ step() }} of 4</span>
     {{ stepTitles[step()] }}
   </h2>
 
