@@ -119,7 +119,7 @@ export const RECORDS: readonly HealthRecord[] = [
     id: 'r-visit-2026-11-04',
     kind: 'visit',
     date: '2026-11-04',
-    title: { en: 'Video visit: knee pain', 'fr-CA': 'Consultation vidéo : douleur au genou' },
+    title: { en: 'Video visit: knee pain', 'fr-CA': 'Consultation vidéo\u00a0: douleur au genou' },
     clinicianId: 'gagnon',
     summary: {
       en: 'Pain on the outside of the left knee after runs. X-ray ordered; rest from running for two weeks.',

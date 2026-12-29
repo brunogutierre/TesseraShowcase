@@ -40,9 +40,10 @@ A patient portal for a fictional clinic, built with
 Care theme, in English and Canadian French. It is open source (MIT) and is being built one screen
 at a time: sign-in, dashboard, appointment booking, records and messages. Today it has the shell
 (navigation, language link, dark mode, right-to-left preview, skip link), the dashboard (the next
-appointment and how to prepare, unread messages, new results, the care team) and the health
-record (a filtered list, and one prerendered page per record with lab values against their normal
-range).
+appointment and how to prepare, unread messages, new results, the care team), the health record
+(a filtered list, and one prerendered page per record with lab values against their normal range)
+and messages (threads with an unread filter, conversations and a reply form; replies stay in the
+browser).
 
 ## Stack
 
@@ -87,7 +88,8 @@ src/
   app/app.ts            shell: skip link, masthead, language link, display toggles, footer
   app/preferences.ts    dark mode (shared with the whole showcase) and the right-to-left preview
   app/labels.ts         Tessera's built-in strings as $localize messages
-  app/data/             typed fixtures: patient, care team, appointments, records, messages
+  app/data/             typed fixtures: patient, care team, appointments, records, messages;
+                        inbox.ts keeps the threads in memory (read state, replies)
   app/pages/            one standalone component per route, loaded lazily
   locale/               messages.fr-CA.json, the Canadian French translation
 ```

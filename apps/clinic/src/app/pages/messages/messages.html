@@ -1,0 +1,29 @@
+<h1 i18n="@@messages.title">Messages</h1>
+<p class="lede" i18n="@@messages.lede">
+  Write to your care team about anything that is not urgent. They answer within two business days.
+</p>
+
+<label tes-choice class="filter">
+  <input type="checkbox" tes-checkbox [checked]="unreadOnly()" (change)="setUnreadOnly($event)" />
+  <ng-container i18n="@@messages.unreadOnly">Unread only</ng-container>
+</label>
+
+<ul class="threads">
+  @for (thread of threads(); track thread.id) {
+    <li class="thread" [class.thread--unread]="thread.unread">
+      <a class="thread__subject" [routerLink]="[thread.id]">{{ text.t(thread.subject) }}</a>
+      @if (thread.unread) {
+        <tes-badge tone="info" i18n="@@messages.unread">Unread</tes-badge>
+      }
+      @if (lastMessage(thread); as message) {
+        <p class="thread__meta">
+          {{ clinicians[thread.clinicianId].name }} ·
+          <time [attr.datetime]="message.date">{{ text.date(message.date) }}</time>
+        </p>
+        <p class="thread__preview">{{ text.t(message.body) }}</p>
+      }
+    </li>
+  } @empty {
+    <li class="thread" i18n="@@messages.none">No unread messages. You are all caught up.</li>
+  }
+</ul>

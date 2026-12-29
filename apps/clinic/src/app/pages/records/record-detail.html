@@ -1,74 +1,75 @@
 <tes-breadcrumbs>
   <li><a routerLink="/records" i18n="@@records.title">Your health record</a></li>
   @if (record(); as record) {
-  <li aria-current="page">{{ text.t(record.title) }}</li>
+    <li aria-current="page">{{ text.t(record.title) }}</li>
   }
 </tes-breadcrumbs>
 
 @if (record(); as record) {
-<h1>{{ text.t(record.title) }}</h1>
-<dl class="facts">
-  <div>
-    <dt i18n="@@record.type">Type</dt>
-    <dd>{{ kindLabels[record.kind] }}</dd>
-  </div>
-  <div>
-    <dt i18n="@@record.date">Date</dt>
-    <dd>
-      <time [attr.datetime]="record.date">{{ text.date(record.date) }}</time>
-    </dd>
-  </div>
-  <div>
-    <dt i18n="@@record.clinician">Clinician</dt>
-    <dd>{{ clinicians[record.clinicianId].name }}</dd>
-  </div>
-  @if (record.flag) {
-  <div>
-    <dt i18n="@@record.status">Status</dt>
-    <dd>
-      <tes-badge [tone]="flagTones[record.flag]">{{ flagLabels[record.flag] }}</tes-badge>
-    </dd>
-  </div>
+  <h1>{{ text.t(record.title) }}</h1>
+  <dl class="facts">
+    <div>
+      <dt i18n="@@record.type">Type</dt>
+      <dd>{{ kindLabels[record.kind] }}</dd>
+    </div>
+    <div>
+      <dt i18n="@@record.date">Date</dt>
+      <dd>
+        <time [attr.datetime]="record.date">{{ text.date(record.date) }}</time>
+      </dd>
+    </div>
+    <div>
+      <dt i18n="@@record.clinician">Clinician</dt>
+      <dd>{{ clinicians[record.clinicianId].name }}</dd>
+    </div>
+    @if (record.flag) {
+      <div>
+        <dt i18n="@@record.status">Status</dt>
+        <dd>
+          <tes-badge [tone]="flagTones[record.flag]">{{ flagLabels[record.flag] }}</tes-badge>
+        </dd>
+      </div>
+    }
+  </dl>
+
+  <h2 i18n="@@record.summary">What it means</h2>
+  <p class="summary">{{ text.t(record.summary) }}</p>
+
+  @if (record.values) {
+    <!-- Focusable, so keyboard users can scroll it when it is wider than a phone screen. -->
+    <div class="table-scroll" role="region" aria-labelledby="values-caption" tabindex="0">
+      <table tes-table>
+        <caption id="values-caption" i18n="@@record.values">
+          Values
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@record.values.test">Test</th>
+            <th scope="col" data-type="number" i18n="@@record.values.result">Result</th>
+            <th scope="col" data-type="number" i18n="@@record.values.range">Normal range</th>
+            <th scope="col" i18n="@@record.status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (value of record.values; track value.unit + value.value) {
+            <tr>
+              <th scope="row">{{ text.t(value.name) }}</th>
+              <td data-type="number">{{ text.number(value.value) }} {{ value.unit }}</td>
+              <td data-type="number">
+                {{ text.number(value.low) }}–{{ text.number(value.high) }} {{ value.unit }}
+              </td>
+              <td>
+                <tes-badge [tone]="flagTones[value.flag]">{{ flagLabels[value.flag] }}</tes-badge>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
-</dl>
-
-<h2 i18n="@@record.summary">What it means</h2>
-<p class="summary">{{ text.t(record.summary) }}</p>
-
-@if (record.values) {
-<!-- Focusable, so keyboard users can scroll it when it is wider than a phone screen. -->
-<div class="table-scroll" role="region" aria-labelledby="values-caption" tabindex="0">
-  <table tes-table>
-    <caption id="values-caption" i18n="@@record.values">
-      Values
-    </caption>
-    <thead>
-      <tr>
-        <th scope="col" i18n="@@record.values.test">Test</th>
-        <th scope="col" data-type="number" i18n="@@record.values.result">Result</th>
-        <th scope="col" data-type="number" i18n="@@record.values.range">Normal range</th>
-        <th scope="col" i18n="@@record.status">Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (value of record.values; track value.unit + value.value) {
-      <tr>
-        <th scope="row">{{ text.t(value.name) }}</th>
-        <td data-type="number">{{ text.number(value.value) }} {{ value.unit }}</td>
-        <td data-type="number">
-          {{ text.number(value.low) }}–{{ text.number(value.high) }} {{ value.unit }}
-        </td>
-        <td>
-          <tes-badge [tone]="flagTones[value.flag]">{{ flagLabels[value.flag] }}</tes-badge>
-        </td>
-      </tr>
-      }
-    </tbody>
-  </table>
-</div>
-} } @else {
-<h1 i18n="@@record.missing.title">Record not found</h1>
-<p class="lede" i18n="@@record.missing.body">
-  This record is not in your file. Go back to your health record to see everything that is.
-</p>
+} @else {
+  <h1 i18n="@@record.missing.title">Record not found</h1>
+  <p class="lede" i18n="@@record.missing.body">
+    This record is not in your file. Go back to your health record to see everything that is.
+  </p>
 }

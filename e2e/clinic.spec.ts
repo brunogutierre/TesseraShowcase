@@ -111,7 +111,7 @@ for (const [name, path] of [
   }
 }
 
-for (const path of ['dashboard', 'records', 'records/r-cbc']) {
+for (const path of ['dashboard', 'records', 'records/r-cbc', 'messages', 'messages/m-exercises']) {
   test(`${path} does not scroll sideways`, async ({ page }) => {
     await page.goto(`${FR}${path}`);
     const overflow = await page.evaluate(
@@ -223,6 +223,61 @@ test.describe('the health record', () => {
   });
 
   for (const path of ['records', 'records/r-cbc']) {
+    for (const mode of ['light', 'dark']) {
+      test(`${path} has no axe violations in ${mode} mode`, async ({ page }) => {
+        await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
+        await page.goto(`${EN}${path}`);
+        await expect(page.locator('html')).toHaveAttribute('data-tes-mode', mode);
+        await expectNoAxeViolations(page);
+      });
+    }
+  }
+});
+
+test.describe('messages', () => {
+  const MESSAGES = `${EN}messages`;
+
+  test('lists threads by latest activity and filters unread ones', async ({ page }) => {
+    await page.goto(MESSAGES);
+    const threads = page.getByRole('main').getByRole('list').getByRole('listitem');
+    await expect(threads).toHaveCount(3);
+    await expect(threads.first()).toContainText('Your blood test results');
+    await page.getByRole('checkbox', { name: 'Unread only' }).check();
+    await expect(threads).toHaveCount(2);
+  });
+
+  test('opening a thread marks it read, and the dashboard counts it', async ({ page }) => {
+    await page.goto(DASHBOARD);
+    await expect(page.getByRole('heading', { name: 'Messages 2 unread' })).toBeVisible();
+    await page.getByRole('link', { name: 'Your blood test results' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Your blood test results' }),
+    ).toBeFocused();
+    await expect(page.getByText('With Dr. Amélie Gagnon, Family physician')).toBeVisible();
+    await page
+      .getByRole('navigation', { name: 'Portal' })
+      .getByRole('link', { name: 'Dashboard' })
+      .click();
+    await expect(page.getByRole('heading', { name: 'Messages 1 unread' })).toBeVisible();
+  });
+
+  test('a reply needs text, then appears at the end of the conversation', async ({ page }) => {
+    await page.goto(`${MESSAGES}/m-exercises`);
+    const reply = page.getByRole('textbox', { name: 'Reply' });
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(reply).toHaveAccessibleDescription(/Write your message before sending it\./);
+    await expect(reply).toHaveAttribute('aria-invalid', 'true');
+    await reply.fill('Thanks Marc, I will try them tomorrow.');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('Message sent.')).toBeVisible();
+    await expect(reply).toHaveValue('');
+    const messages = page.getByRole('list', { name: 'Conversation' }).getByRole('listitem');
+    await expect(messages).toHaveCount(3);
+    await expect(messages.last()).toContainText('You');
+    await expect(messages.last()).toContainText('Thanks Marc, I will try them tomorrow.');
+  });
+
+  for (const path of ['messages', 'messages/m-exercises']) {
     for (const mode of ['light', 'dark']) {
       test(`${path} has no axe violations in ${mode} mode`, async ({ page }) => {
         await page.addInitScript((saved) => localStorage.setItem('showcase.mode', saved), mode);
