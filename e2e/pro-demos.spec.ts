@@ -8,6 +8,12 @@ const HAS_ADMIN = existsSync('dist/admin/en/index.html');
 test.describe('Tessera Pro: Kestrel admin console', () => {
   test.skip(!HAS_ADMIN, 'pro-dist was not fetched');
 
+  test('the landing page leads to the console', async ({ page }) => {
+    await page.goto('/TesseraShowcase/');
+    await page.getByRole('link', { name: 'Open Kestrel Admin' }).click();
+    await expect(page).toHaveURL(/\/admin\/(en|fr-CA)\/$/);
+  });
+
   test('the folder sends visitors to their language', async ({ page }) => {
     await page.goto('/TesseraShowcase/admin/');
     await expect(page).toHaveURL(/\/admin\/(en|fr-CA)\/$/);
